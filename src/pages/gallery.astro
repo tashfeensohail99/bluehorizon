@@ -1,0 +1,113 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import type { ImageMetadata } from 'astro';
+import moraineSunrise from '@/assets/regions/moraine-lake-sunrise.jpg';
+import moraineLake from '@/assets/regions/moraine-lake.jpg';
+import rockiesVista from '@/assets/regions/rockies-vista.jpg';
+import okanaganWine from '@/assets/regions/okanagan-wine.jpg';
+import amongTrees from '@/assets/regions/among-trees.jpg';
+import stargazing from '@/assets/regions/stargazing.jpg';
+import northernLights from '@/assets/regions/northern-lights.jpg';
+import bonfireEvening from '@/assets/regions/bonfire-evening.jpg';
+import forestTrail from '@/assets/regions/forest-trail.jpg';
+
+// Real, representative BC/Alberta photography (Unsplash, free licence). These
+// stand in for the regions until we have photos of the finished site.
+type Shot = {
+  tone?: 'aurora' | 'forest' | 'sunset' | 'lake' | 'mountain' | 'night';
+  src?: ImageMetadata;
+  alt?: string;
+  ratio: string;
+  caption: string;
+};
+
+const shots: Shot[] = [
+  { src: rockiesVista, alt: 'Mountain summit vista in the Canadian Rockies', ratio: '4/5', caption: 'Canadian Rockies vista — Alberta' },
+  { src: moraineSunrise, alt: 'Sunrise over Moraine Lake, Banff', ratio: '4/3', caption: 'Sunrise, Moraine Lake — Alberta' },
+  { src: amongTrees, alt: 'Evergreen forest along a turquoise glacial lake', ratio: '4/3', caption: 'Forested shoreline — Canadian Rockies' },
+  { src: stargazing, alt: 'Starry night sky over snow-capped mountains', ratio: '4/5', caption: 'Stargazing under alpine skies' },
+  { src: moraineLake, alt: 'Mountain reflections on Moraine Lake', ratio: '4/3', caption: 'Moraine Lake — Alberta' },
+  { src: northernLights, alt: 'Green northern lights over a treeline', ratio: '4/3', caption: 'Northern skies over Canada' },
+  { src: bonfireEvening, alt: 'A campfire glowing at night', ratio: '4/5', caption: 'Bonfire evenings' },
+  { src: forestTrail, alt: 'A forest path winding through tall pines', ratio: '4/3', caption: 'Guided forest trails' },
+  { src: okanaganWine, alt: 'A glass of wine overlooking Okanagan vineyards and lake', ratio: '4/3', caption: 'Okanagan wine country — BC' },
+];
+---
+
+<BaseLayout
+  title="Gallery"
+  description="A first look at the Blue Horizon Glamping experience — concept imagery of our planned tents, landscapes, dining, and adventures across Canada."
+>
+  <PageHero
+    eyebrow="Gallery"
+    title="A first look"
+    subtitle="A visual sense of the Blue Horizon experience. These are concept visuals of our planned sites — real photography will follow as our flagship comes to life."
+    tone="lake"
+  />
+
+  <section class="bg-mist py-20 lg:py-28">
+    <div class="container-x">
+      <div class="columns-1 gap-6 sm:columns-2 lg:columns-3 [&>*]:mb-6">
+        {shots.map((s) => (
+          <button
+            type="button"
+            class="block w-full break-inside-avoid overflow-hidden rounded-2xl shadow-card transition-transform duration-300 ease-smooth hover:-translate-y-1 focus-visible:outline-none"
+            data-lightbox
+            aria-label={`Enlarge: ${s.caption}`}
+          >
+            <Placeholder src={s.src} alt={s.alt} tone={s.tone} ratio={s.ratio} caption={s.caption} />
+          </button>
+        ))}
+      </div>
+      <p class="mt-12 text-center text-sm text-charcoal/55">
+        Representative photography of the regions we’ll operate in — not yet photos of the finished site.
+      </p>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div
+    id="lightbox"
+    class="invisible fixed inset-0 z-[60] flex items-center justify-center bg-horizon/90 p-6 opacity-0 backdrop-blur-sm transition-opacity duration-300"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Image viewer"
+  >
+    <button id="lightbox-close" class="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20" aria-label="Close">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
+    <div id="lightbox-content" class="w-full max-w-2xl"></div>
+  </div>
+</BaseLayout>
+
+<script>
+  const lb = document.getElementById('lightbox');
+  const content = document.getElementById('lightbox-content');
+  const close = document.getElementById('lightbox-close');
+
+  const open = (figureHtml: string) => {
+    if (!lb || !content) return;
+    content.innerHTML = figureHtml;
+    lb.classList.remove('invisible', 'opacity-0');
+    document.body.style.overflow = 'hidden';
+  };
+  const hide = () => {
+    if (!lb) return;
+    lb.classList.add('invisible', 'opacity-0');
+    document.body.style.overflow = '';
+  };
+
+  document.querySelectorAll('[data-lightbox]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const fig = btn.querySelector('figure');
+      if (fig) open(fig.outerHTML);
+    });
+  });
+  close?.addEventListener('click', hide);
+  lb?.addEventListener('click', (e) => { if (e.target === lb) hide(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+</script>

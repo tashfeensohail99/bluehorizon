@@ -1,0 +1,59 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { site } from '@/data/site';
+---
+
+<BaseLayout title="Conditions d’utilisation" description="Les conditions régissant votre utilisation du site web de Blue Horizon Glamping." noindex>
+  <PageHero eyebrow="Légal" title="Conditions d’utilisation" tone="night" />
+
+  <section class="bg-mist py-16 lg:py-24">
+    <div class="container-x">
+      <div class="legal">
+        <p><em>Dernière mise à jour : ceci est un modèle de départ. Faites-le réviser par un avocat avant le lancement.</em></p>
+
+        <p>
+          Bienvenue chez Blue Horizon Glamping. En utilisant ce site, vous acceptez ces conditions. Si
+          vous ne les acceptez pas, veuillez ne pas utiliser le site.
+        </p>
+
+        <h2>Information de prélancement</h2>
+        <p>
+          Blue Horizon Glamping est en développement. Le contenu de ce site — descriptions, images,
+          emplacements, forfaits et échéanciers — est fourni à titre informatif et peut changer. Les
+          images sont conceptuelles et représentatives, et non des photographies d’un site achevé. Rien
+          ici ne constitue une offre, une confirmation de réservation ou une garantie de disponibilité
+          ou de prix.
+        </p>
+
+        <h2>Utilisation du site</h2>
+        <ul>
+          <li>Utilisez le site légalement et n’essayez pas de le perturber ou d’en abuser.</li>
+          <li>Ne soumettez pas de fausses informations ni les données personnelles d’autrui sans permission.</li>
+          <li>L’ensemble de l’image de marque, du texte et du design appartient à Blue Horizon Glamping.</li>
+        </ul>
+
+        <h2>Formulaires et communications</h2>
+        <p>
+          Lorsque vous rejoignez la liste d’attente ou envoyez une demande, vous consentez à ce que nous
+          vous contactions à ce sujet. Consultez notre <a href="/fr/privacy">politique de confidentialité</a> pour plus de détails.
+        </p>
+
+        <h2>Limitation de responsabilité</h2>
+        <p>
+          Le site est fourni « tel quel ». Dans la mesure permise par la loi, Blue Horizon Glamping n’est
+          pas responsable des pertes découlant de votre utilisation du contenu du site ou de votre
+          confiance en celui-ci.
+        </p>
+
+        <h2>Contact</h2>
+        <p>Des questions sur ces conditions ? Écrivez à <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+        <p class="note">
+          ⚠️ Avis de modèle : ceci est un point de départ non contraignant pour le site de prélancement.
+          Faites-le adapter à votre entreprise par un avocat qualifié avant le lancement.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,95 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import Button from '@/components/Button.astro';
+import { tiers } from '@/data/accommodation';
+
+const tierTones = ['lake', 'sunset', 'night'] as const;
+
+const amenities = [
+  'Private en-suite bathroom',
+  'Premium bedding & linens',
+  'Heating & cooling',
+  'Locally sourced interiors',
+  'Eco-efficient lighting',
+  'On-site gourmet dining',
+  'Quiet, low-density siting',
+  'Welcome kit & concierge',
+];
+---
+
+<BaseLayout
+  title="Accommodation"
+  description="Three tiers of luxury glamping tents — Standard, Deluxe, and Signature Suite — each with private en-suite bathroom, premium bedding, and climate control."
+>
+  <PageHero
+    eyebrow="Accommodation"
+    title="Safari-style luxury, three ways"
+    subtitle="From essential comfort to our most private, panoramic suites — every tent shares the same foundation of boutique quality and care."
+    tone="lake"
+  />
+
+  <section class="bg-mist py-20 lg:py-28">
+    <div class="container-x space-y-12 lg:space-y-20">
+      {tiers.map((tier, i) => (
+        <article class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div class:list={['', i % 2 === 1 && 'lg:order-2']} data-animate>
+            <Placeholder src={tier.img} alt={`${tier.name} glamping tent`} ratio="4/3" caption={`${tier.name} — representative`} />
+          </div>
+          <div data-animate="2">
+            {tier.featured && (
+              <span class="mb-3 inline-block rounded-full bg-bonfire px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
+                Most popular
+              </span>
+            )}
+            <h2 class="font-display text-3xl font-medium text-horizon sm:text-4xl">{tier.name}</h2>
+            <p class="mt-1.5 text-bonfire">{tier.tagline}</p>
+            <p class="mt-5 text-lg leading-relaxed text-charcoal/75">{tier.description}</p>
+            <ul class="mt-6 grid gap-2.5 sm:grid-cols-2">
+              {tier.features.map((f) => (
+                <li class="flex items-start gap-2.5 text-sm text-charcoal/80">
+                  <svg class="mt-0.5 shrink-0 text-bonfire" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Amenities -->
+  <section class="bg-canvas py-20 lg:py-28">
+    <div class="container-x">
+      <SectionHeading eyebrow="Every stay includes" title="The essentials, beautifully done" align="center" />
+      <div class="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {amenities.map((a, i) => (
+          <div class="rounded-xl border border-horizon/10 bg-white px-5 py-6 text-center" data-animate={String((i % 4) + 1)}>
+            <p class="text-sm font-medium text-horizon">{a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing note -->
+  <section class="bg-horizon py-20 text-center text-white">
+    <div class="container-x">
+      <SectionHeading
+        light
+        align="center"
+        eyebrow="Seasonal packages"
+        title="Pricing on request"
+        intro="We offer premium seasonal packages with tiered accommodation rather than fixed nightly rates. Launch pricing and availability will be shared with our waitlist first."
+      />
+      <div class="mt-8 flex justify-center" data-animate>
+        <Button href="/contact#waitlist" size="lg">Join the Waitlist for Launch Rates</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

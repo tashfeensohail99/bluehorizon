@@ -1,0 +1,30 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  align?: 'left' | 'center';
+  light?: boolean;
+  class?: string;
+}
+
+const { eyebrow, title, intro, align = 'left', light = false, class: extra = '' } = Astro.props;
+---
+
+<div
+  class:list={[
+    'max-w-prose',
+    align === 'center' && 'mx-auto text-center',
+    extra,
+  ]}
+>
+  {eyebrow && <p class:list={['eyebrow', light && '!text-bonfire']}>{eyebrow}</p>}
+  <h2 class:list={['mt-3 text-3xl sm:text-4xl lg:text-5xl font-medium leading-[1.1]', light && '!text-white']}>
+    {title}
+  </h2>
+  {intro && (
+    <p class:list={['mt-5 text-lg leading-relaxed', light ? 'text-white/75' : 'text-charcoal/75']}>
+      {intro}
+    </p>
+  )}
+</div>

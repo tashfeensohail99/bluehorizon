@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    scroll-behavior: smooth;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-mist text-charcoal font-sans antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display text-horizon;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: #C8742B;
+    color: #fff;
+  }
+
+  /* Accessible focus rings */
+  :focus-visible {
+    outline: 3px solid #2C6E8F;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-content px-6 sm:px-8 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply font-sans text-xs font-semibold uppercase tracking-eyebrow text-bonfire;
+  }
+
+  .link-underline {
+    @apply relative inline-flex items-center gap-1 font-medium text-twilight transition-colors hover:text-horizon;
+  }
+
+  .prose-light :is(p, li) {
+    @apply text-charcoal/80 leading-relaxed;
+  }
+
+  /* Legal / long-form prose */
+  .legal {
+    @apply max-w-prose text-charcoal/80;
+  }
+  .legal h2 {
+    @apply mt-12 text-2xl font-medium text-horizon;
+  }
+  .legal h3 {
+    @apply mt-8 text-lg font-semibold text-horizon;
+  }
+  .legal p {
+    @apply mt-4 leading-relaxed;
+  }
+  .legal ul {
+    @apply mt-4 list-disc space-y-2 pl-6 marker:text-bonfire;
+  }
+  .legal a {
+    @apply font-medium text-twilight underline underline-offset-4 hover:text-horizon;
+  }
+  .legal .note {
+    @apply mt-8 rounded-xl border border-bonfire/30 bg-bonfire/5 p-5 text-sm text-charcoal/70;
+  }
+
+  /* Blog / article prose */
+  .article {
+    @apply max-w-prose text-lg leading-relaxed text-charcoal/85;
+  }
+  .article h2 {
+    @apply mt-12 text-2xl font-medium text-horizon sm:text-3xl;
+  }
+  .article h3 {
+    @apply mt-8 text-xl font-semibold text-horizon;
+  }
+  .article p {
+    @apply mt-5;
+  }
+  .article :is(ul, ol) {
+    @apply mt-5 space-y-2 pl-6;
+  }
+  .article ul {
+    @apply list-disc marker:text-bonfire;
+  }
+  .article ol {
+    @apply list-decimal marker:font-semibold marker:text-bonfire;
+  }
+  .article a {
+    @apply font-medium text-twilight underline underline-offset-4 hover:text-horizon;
+  }
+  .article strong {
+    @apply font-semibold text-horizon;
+  }
+  .article blockquote {
+    @apply mt-6 border-l-2 border-bonfire pl-5 font-display text-xl italic text-horizon;
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Subtle scroll-reveal — progressive enhancement.
+   Without JS (no .js class) everything is visible. With JS, elements rise in
+   when scrolled into view. Disabled entirely under reduced-motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-animate] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .js [data-animate].in-view {
+    opacity: 1;
+    transform: none;
+  }
+  .js [data-animate='2'] { transition-delay: 0.08s; }
+  .js [data-animate='3'] { transition-delay: 0.16s; }
+  .js [data-animate='4'] { transition-delay: 0.24s; }
+
+  .hero-zoom {
+    animation: heroZoom 18s ease-out forwards;
+  }
+  @keyframes heroZoom {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
+  }
+}

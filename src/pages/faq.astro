@@ -1,0 +1,106 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Button from '@/components/Button.astro';
+
+const faqs = [
+  {
+    q: 'What is glamping?',
+    a: 'Glamping — “glamorous camping” — keeps the magic of being outdoors while replacing the discomfort with real beds, private bathrooms, climate control, and thoughtful design. At Blue Horizon, it’s closer to a boutique hotel that happens to sit in nature.',
+  },
+  {
+    q: 'What’s included in a stay?',
+    a: 'Every tent includes a private en-suite bathroom, premium bedding, and heating and cooling. Stays also feature on-site gourmet dining, and optional guided activities and wellness experiences. Specific inclusions will be confirmed at launch.',
+  },
+  {
+    q: 'Is Blue Horizon open year-round?',
+    a: 'That’s the plan. Our four-season tents are designed with insulation and heating so we can offer winter experiences — snowshoeing, hot-tub stargazing, and cozy Nordic-style dining — alongside the summer season.',
+  },
+  {
+    q: 'Where will the first site be?',
+    a: 'Our flagship site is planned for British Columbia or Alberta — chosen for their accessibility and spectacular landscapes. Future locations will expand to other provinces over time.',
+  },
+  {
+    q: 'How do I book? When does booking open?',
+    a: 'Booking isn’t open yet — we’re currently pre-launch. The best way to be first is to join our waitlist; we’ll share launch dates and founding-guest offers with that list before anyone else.',
+  },
+  {
+    q: 'How much does it cost?',
+    a: 'We’ll offer premium seasonal packages across three tiers — Standard, Deluxe, and Signature Suite — rather than fixed nightly rates. Launch pricing will be shared with our waitlist first.',
+  },
+  {
+    q: 'Is the site accessible?',
+    a: 'Accessibility matters to us, both on-site and online. We’re designing with accessibility in mind and will publish specific accessibility details for the flagship site as it’s built.',
+  },
+  {
+    q: 'Can I bring my pet?',
+    a: 'Pet policies will be confirmed closer to launch. Join the waitlist and we’ll keep you posted as details are finalized.',
+  },
+  {
+    q: 'Is there Wi-Fi and connectivity?',
+    a: 'We aim to balance modern convenience with genuine escape. Connectivity details for the flagship site will be shared ahead of opening.',
+  },
+  {
+    q: 'Do you host groups, weddings, or corporate retreats?',
+    a: 'Yes — we’re designing flexible packages for corporate retreats, small weddings, wellness camps, and family getaways. Reach out through our partner form to start a conversation.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="FAQ"
+  description="Answers to common questions about Blue Horizon Glamping — what's included, when booking opens, seasons, accessibility, groups, and more."
+>
+  <PageHero
+    eyebrow="FAQ"
+    title="Good questions, honest answers"
+    subtitle="Everything we can tell you so far about staying at Blue Horizon. Don’t see your question? Just ask."
+    tone="mountain"
+  />
+
+  <section class="bg-mist py-20 lg:py-28">
+    <div class="container-x">
+      <div class="mx-auto max-w-3xl space-y-4">
+        {faqs.map((f, i) => (
+          <details
+            class="group rounded-2xl border border-horizon/10 bg-white px-6 shadow-card open:shadow-soft"
+            data-animate={String((i % 4) + 1)}
+          >
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-display text-lg font-medium text-horizon marker:hidden">
+              {f.q}
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-horizon/5 text-twilight transition-transform duration-300 group-open:rotate-45">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </span>
+            </summary>
+            <p class="pb-6 leading-relaxed text-charcoal/75">{f.a}</p>
+          </details>
+        ))}
+      </div>
+
+      <div class="mx-auto mt-12 max-w-3xl rounded-2xl bg-canvas p-8 text-center sm:p-10">
+        <h2 class="font-display text-2xl font-medium text-horizon">Still curious?</h2>
+        <p class="mx-auto mt-3 max-w-md text-charcoal/70">
+          We’re happy to answer anything. Join the waitlist for updates, or reach out directly.
+        </p>
+        <div class="mt-7 flex flex-wrap justify-center gap-4">
+          <Button href="/contact#waitlist">Join the Waitlist</Button>
+          <Button href="/contact" variant="outline">Contact Us</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+</BaseLayout>

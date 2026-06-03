@@ -1,0 +1,50 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { site } from '@/data/site';
+---
+
+<BaseLayout title="Accessibilité" description="Blue Horizon Glamping s’engage à rendre ce site web accessible à tous, en visant le niveau WCAG 2.1 AA.">
+  <PageHero eyebrow="Légal" title="Déclaration d’accessibilité" tone="night" />
+
+  <section class="bg-mist py-16 lg:py-24">
+    <div class="container-x">
+      <div class="legal">
+        <p>
+          Blue Horizon Glamping s’engage à rendre ce site web utilisable par le plus grand nombre,
+          quelles que soient les capacités ou la technologie.
+        </p>
+
+        <h2>Notre norme</h2>
+        <p>
+          Nous visons à respecter les <strong>Règles pour l’accessibilité des contenus web (WCAG) 2.1,
+          niveau AA</strong>, et à nous aligner sur les attentes canadiennes en matière d’accessibilité,
+          comme la Loi sur l’accessibilité pour les personnes handicapées de l’Ontario (LAPHO), à mesure
+          de notre expansion.
+        </p>
+
+        <h2>Ce que nous avons intégré</h2>
+        <ul>
+          <li>Un contraste de couleurs clair et une typographie lisible</li>
+          <li>Menus, liens et formulaires navigables au clavier, avec indicateurs de focus visibles</li>
+          <li>Un lien « Aller au contenu » et une structure sémantique adaptée aux lecteurs d’écran</li>
+          <li>Des étiquettes descriptives sur tous les champs de formulaire</li>
+          <li>Le respect du réglage système « réduire les animations »</li>
+        </ul>
+
+        <h2>Travail continu</h2>
+        <p>
+          L’accessibilité n’est jamais terminée. À mesure que nous ajoutons des fonctionnalités — dont la
+          réservation — nous continuerons à tester avec des technologies d’assistance et à affiner
+          l’expérience.
+        </p>
+
+        <h2>Dites-nous</h2>
+        <p>
+          Si vous rencontrez un obstacle sur ce site, signalez-le-nous à
+          <a href={`mailto:${site.email}`}>{site.email}</a> afin que nous puissions le corriger.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,103 @@
+---
+// Premium animated vector backdrop — pure SVG/CSS, no images.
+// Drifting aurora ribbons + twinkling starfield + an occasional shooting star.
+// Fully decorative (aria-hidden) and disabled under prefers-reduced-motion.
+interface Props {
+  stars?: number;
+  shootingStar?: boolean;
+  class?: string;
+}
+const { stars = 55, shootingStar = true, class: extra = '' } = Astro.props;
+
+// Deterministic pseudo-random so builds are reproducible (no Math.random).
+const rand = (n: number) => {
+  const x = Math.sin(n * 999.73) * 10000;
+  return x - Math.floor(x);
+};
+const starField = Array.from({ length: stars }, (_, i) => ({
+  x: +(rand(i + 1) * 100).toFixed(2),
+  y: +(rand(i + 1.6) * 66).toFixed(2),
+  r: +(rand(i + 2.2) * 1.3 + 0.4).toFixed(2),
+  o: +(rand(i + 3.3) * 0.5 + 0.25).toFixed(2),
+  delay: +(rand(i + 4.4) * 5).toFixed(2),
+  dur: +(rand(i + 5.5) * 3 + 2.5).toFixed(2),
+}));
+---
+
+<div class:list={['bh-aurora pointer-events-none absolute inset-0 overflow-hidden', extra]} aria-hidden="true">
+  <span class="ribbon ribbon-1"></span>
+  <span class="ribbon ribbon-2"></span>
+  <span class="ribbon ribbon-3"></span>
+
+  <svg class="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice">
+    {starField.map((s) => (
+      <circle
+        cx={`${s.x}%`}
+        cy={`${s.y}%`}
+        r={s.r}
+        fill="#ffffff"
+        opacity={s.o}
+        class="star"
+        style={`--dur:${s.dur}s;--delay:${s.delay}s`}
+      />
+    ))}
+  </svg>
+
+  {shootingStar && <span class="shoot"></span>}
+</div>
+
+<style>
+  .ribbon {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(72px);
+    opacity: 0.45;
+    mix-blend-mode: screen;
+    will-change: transform;
+  }
+  .ribbon-1 {
+    width: 60%; height: 55%; left: 0; top: -12%;
+    background: radial-gradient(circle, rgba(62, 142, 158, 0.85), transparent 68%);
+    animation: drift1 17s ease-in-out infinite alternate;
+  }
+  .ribbon-2 {
+    width: 52%; height: 50%; right: -6%; top: -8%;
+    background: radial-gradient(circle, rgba(44, 110, 143, 0.8), transparent 70%);
+    animation: drift2 21s ease-in-out infinite alternate;
+  }
+  .ribbon-3 {
+    width: 46%; height: 44%; left: 22%; top: 8%;
+    background: radial-gradient(circle, rgba(200, 116, 43, 0.45), transparent 72%);
+    animation: drift3 25s ease-in-out infinite alternate;
+  }
+  .star {
+    transform-origin: center;
+    animation: tw var(--dur, 3s) ease-in-out var(--delay, 0s) infinite;
+  }
+  .shoot {
+    position: absolute;
+    top: 14%; left: -12%;
+    width: 160px; height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9));
+    opacity: 0;
+    transform: rotate(14deg);
+    animation: shoot 12s ease-in 4s infinite;
+  }
+
+  @keyframes drift1 { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(8%,6%,0) scale(1.12); } }
+  @keyframes drift2 { from { transform: translate3d(0,0,0) scale(1.05); } to { transform: translate3d(-7%,8%,0) scale(1); } }
+  @keyframes drift3 { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(5%,-5%,0) scale(1.15); } }
+  @keyframes tw { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
+  @keyframes shoot {
+    0% { opacity: 0; transform: translate(0,0) rotate(14deg); }
+    1.5% { opacity: 1; }
+    8% { opacity: 0; transform: translate(118vw, 30vh) rotate(14deg); }
+    100% { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ribbon, .star, .shoot { animation: none !important; }
+    .shoot { display: none; }
+  }
+</style>

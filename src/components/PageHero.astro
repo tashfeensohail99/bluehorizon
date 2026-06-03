@@ -1,0 +1,42 @@
+---
+import AuroraBackground from './AuroraBackground.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  tone?: 'aurora' | 'forest' | 'sunset' | 'lake' | 'mountain' | 'night';
+}
+
+const { eyebrow, title, subtitle, tone = 'aurora' } = Astro.props;
+
+const gradients: Record<string, string> = {
+  aurora: 'linear-gradient(160deg, #0E2A3B 0%, #1b4a66 55%, #3E8E9E 120%)',
+  forest: 'linear-gradient(165deg, #0d1f17 0%, #243B2E 60%, #3a5d49 120%)',
+  sunset: 'linear-gradient(160deg, #0E2A3B 0%, #2C6E8F 50%, #C8742B 130%)',
+  lake: 'linear-gradient(165deg, #0E2A3B 0%, #2C6E8F 60%, #5a9aa8 120%)',
+  mountain: 'linear-gradient(160deg, #081a26 0%, #235b7d 70%, #4a7d96 120%)',
+  night: 'linear-gradient(160deg, #050f17 0%, #0E2A3B 55%, #1b4a66 120%)',
+};
+---
+
+<section
+  class="relative isolate overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-24"
+  style={`background:${gradients[tone]};`}
+>
+  <AuroraBackground stars={26} shootingStar={false} />
+
+  <!-- horizon silhouette -->
+  <svg class="absolute inset-x-0 bottom-0 h-1/2 w-full opacity-25" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 150 L80 110 L150 145 L230 85 L300 135 L360 105 L400 140 L400 200 L0 200 Z" fill="#050f17" opacity="0.6" />
+  </svg>
+  <span class="absolute right-[12%] top-24 h-24 w-24 rounded-full bg-white/15 blur-2xl" aria-hidden="true"></span>
+
+  <div class="container-x relative">
+    <div class="max-w-3xl" data-animate>
+      {eyebrow && <p class="eyebrow !text-bonfire">{eyebrow}</p>}
+      <h1 class="mt-4 text-4xl font-medium leading-[1.05] text-white sm:text-5xl lg:text-6xl">{title}</h1>
+      {subtitle && <p class="mt-6 max-w-2xl text-lg leading-relaxed text-white/75">{subtitle}</p>}
+    </div>
+  </div>
+</section>

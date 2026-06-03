@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.bluehorizonglamping.ca/sitemap-index.xml

@@ -1,0 +1,174 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import Button from '@/components/Button.astro';
+import amongTrees from '@/assets/regions/among-trees.jpg';
+
+const values = [
+  {
+    title: 'Innovation & Comfort',
+    body: 'Smart, efficient design in every tent — thoughtful materials, lighting, and climate comfort that blend boutique luxury with the natural surroundings.',
+  },
+  {
+    title: 'Authentic Guest Experience',
+    body: 'Personalization, attention to detail, and warm, inclusive hospitality designed to promote rest, connection, and discovery.',
+  },
+  {
+    title: 'Community & Local Collaboration',
+    body: 'Strong ties with local suppliers, artisans, and tourism networks — sourcing locally to create shared economic value.',
+  },
+  {
+    title: 'Efficiency & Responsible Resource Use',
+    body: 'Energy-efficient fixtures, water-saving technology, and minimal-waste operations that align with Canada’s sustainability goals.',
+  },
+  {
+    title: 'Safety & Quality Assurance',
+    body: 'Guest safety, quality construction, and regulatory compliance are non-negotiable — built to Canadian fire, accessibility, and building standards.',
+  },
+];
+
+const successFactors = [
+  'Prime, scenic, accessible locations in British Columbia and Alberta',
+  'Genuine luxury and comfort with modern amenities',
+  'Founder expertise in tourism, finance, and operations',
+  'A digital-first marketing and booking strategy',
+  'Deep local collaboration and authentic experiences',
+  'A sustainability focus aligned with Canada’s green tourism goals',
+];
+---
+
+<BaseLayout
+  title="About"
+  description="Blue Horizon Glamping is a premium eco-luxury outdoor hospitality brand built for Canada — blending boutique comfort, adventure, sustainability, and local partnership."
+>
+  <PageHero
+    eyebrow="About Blue Horizon"
+    title="Accessible luxury, immersed in the wild"
+    subtitle="A premium outdoor hospitality brand designed to give travellers boutique comfort while connecting them with Canada’s natural beauty, local culture, and sustainable tourism values."
+    tone="mountain"
+  />
+
+  <!-- Story -->
+  <section class="bg-mist py-20 lg:py-28">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div data-animate>
+        <SectionHeading
+          eyebrow="Our story"
+          title="The space between camping and the costly lodge"
+          intro="Blue Horizon Glamping occupies a clear gap in Canada’s outdoor market: travellers who want to immerse themselves in nature without giving up comfort. We pair safari-style luxury tents — private bathrooms, plush bedding, climate control, gourmet dining — with guided adventure and cultural connection."
+        />
+        <p class="mt-6 leading-relaxed text-charcoal/75">
+          Each site is low-density by design, sited for privacy and panoramic views, and built around
+          renewable energy and local sourcing. The result is a stay that feels both indulgent and
+          responsible — and that strengthens the community and landscape that host it.
+        </p>
+      </div>
+      <div data-animate="2">
+        <Placeholder src={amongTrees} alt="Evergreen forest along a turquoise glacial lake" ratio="4/3" caption="Low-density siting for privacy and views" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="bg-horizon py-20 text-white lg:py-28">
+    <div class="container-x grid gap-6 md:grid-cols-2">
+      <article class="rounded-2xl border border-white/15 bg-white/5 p-8 sm:p-10" data-animate>
+        <span class="eyebrow !text-bonfire">Mission</span>
+        <p class="mt-5 font-display text-xl leading-relaxed text-white sm:text-2xl">
+          To redefine outdoor hospitality in Canada by blending nature, comfort, and adventure through
+          luxury glamping experiences that create jobs, support local communities, and promote
+          responsible tourism.
+        </p>
+      </article>
+      <article class="rounded-2xl border border-white/15 bg-white/5 p-8 sm:p-10" data-animate="2">
+        <span class="eyebrow !text-bonfire">Vision</span>
+        <p class="mt-5 font-display text-xl leading-relaxed text-white sm:text-2xl">
+          To become Canada’s leading luxury glamping brand — offering unforgettable nature-based
+          experiences across provinces and positioning Canada as a global destination for premium,
+          sustainable outdoor tourism.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="bg-canvas py-20 lg:py-28">
+    <div class="container-x">
+      <SectionHeading eyebrow="What we value" title="Five principles behind every stay" align="center" />
+      <div class="mx-auto mt-14 grid max-w-5xl gap-6 sm:grid-cols-2">
+        {values.map((v, i) => (
+          <article class="rounded-2xl bg-white p-8 shadow-card" data-animate={String((i % 2) + 1)}>
+            <h3 class="text-lg font-medium text-horizon">{v.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-charcoal/70">{v.body}</p>
+          </article>
+        ))}
+        <article class="flex items-center justify-center rounded-2xl border border-dashed border-horizon/20 p-8 text-center" data-animate="1">
+          <p class="font-display text-lg text-horizon/70">…and a belief that growth and responsibility belong together.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key success factors -->
+  <section class="bg-mist py-20 lg:py-28">
+    <div class="container-x">
+      <SectionHeading eyebrow="Why we’ll succeed" title="The foundations are deliberate" />
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {successFactors.map((f, i) => (
+          <div class="flex items-start gap-3 rounded-xl border border-horizon/10 bg-white p-6" data-animate={String((i % 3) + 1)}>
+            <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-bonfire/10 text-sm font-semibold text-bonfire">
+              {i + 1}
+            </span>
+            <p class="text-sm leading-relaxed text-charcoal/80">{f}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder -->
+  <section class="bg-canvas py-20 lg:py-28">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div data-animate>
+        <Placeholder tone="night" ratio="4/5" caption="Chaudhary Ameer · Founder &amp; CEO" label="Founder portrait" />
+      </div>
+      <div data-animate="2">
+        <SectionHeading
+          eyebrow="Founder"
+          title="Chaudhary Ameer"
+          intro="An entrepreneur and operations leader with a background spanning international tourism operations, finance, and sustainable aquaculture."
+        />
+        <p class="mt-6 leading-relaxed text-charcoal/75">
+          A BSc in Accounting &amp; Finance from the University of Essex underpins a disciplined,
+          data-driven approach to building service businesses. Across tourism operations and
+          sustainability-focused ventures, Chaudhary has led multicultural teams and managed complex
+          logistics — and he plans to relocate to Canada to oversee Blue Horizon’s launch on the ground.
+        </p>
+        <blockquote class="mt-7 border-l-2 border-bonfire pl-6 font-display text-lg italic leading-relaxed text-horizon">
+          “Business success is inseparable from community progress, environmental responsibility, and
+          customer satisfaction.”
+        </blockquote>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <Button href="/founder" variant="outline">Full founder profile</Button>
+          <Button href="/community-impact" variant="ghost">Our community impact →</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-horizon py-20 text-center text-white">
+    <div class="container-x">
+      <h2 class="mx-auto max-w-2xl text-3xl font-medium sm:text-4xl" data-animate>Want to follow the journey?</h2>
+      <p class="mx-auto mt-4 max-w-lg text-white/70" data-animate="2">
+        Join the waitlist for launch updates, or reach out to explore a partnership.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4" data-animate="3">
+        <Button href="/contact#waitlist" size="lg">Join the Waitlist</Button>
+        <Button href="/contact#partner" variant="outline-light" size="lg">Partner With Us</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

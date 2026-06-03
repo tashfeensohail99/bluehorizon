@@ -1,0 +1,111 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import Button from '@/components/Button.astro';
+import rockiesVista from '@/assets/regions/rockies-vista.jpg';
+import ontarioLake from '@/assets/regions/ontario-lake.jpg';
+import coastal from '@/assets/regions/coastal.jpg';
+
+const phases = [
+  {
+    phase: 'Phase One',
+    years: 'Years 1–2',
+    title: 'Establishing the flagship site',
+    regions: 'British Columbia or Alberta',
+    body: 'We launch our first site in one of Canada’s most spectacular regions — perfecting the guest experience, building the brand, and creating a loyal community. The flagship becomes the blueprint for everything that follows.',
+    tone: 'mountain',
+    img: rockiesVista,
+  },
+  {
+    phase: 'Phase Two',
+    years: 'Years 3–5',
+    title: 'Regional expansion',
+    regions: 'Ontario · Nova Scotia · Quebec',
+    body: 'Once the flagship is stable, we expand to two more provinces near beloved destinations — think Muskoka, the Cabot Trail, or the Laurentians — each adapted to local culture and landscape while holding the same standard of service and sustainability.',
+    tone: 'forest',
+    img: ontarioLake,
+  },
+  {
+    phase: 'Phase Three',
+    years: 'Years 6–10',
+    title: 'National network',
+    regions: 'Five to seven provinces',
+    body: 'Blue Horizon grows into a national brand with a central support office, consistent quality across sites, and innovations like mobile and pop-up glamping — always low-density, high-value, and rooted in responsible tourism.',
+    tone: 'aurora',
+    img: coastal,
+  },
+];
+---
+
+<BaseLayout
+  title="Future Locations"
+  description="Blue Horizon Glamping’s phased growth plan — from a flagship site in British Columbia or Alberta to a national network of eco-luxury destinations across Canada."
+>
+  <PageHero
+    eyebrow="Future Locations"
+    title="A national vision, built one site at a time"
+    subtitle="Our growth is deliberate: each location must reach maturity before the next begins — so quality, sustainability, and community always come first."
+    tone="aurora"
+  />
+
+  <!-- Intro -->
+  <section class="bg-mist py-20 lg:py-24">
+    <div class="container-x">
+      <SectionHeading
+        eyebrow="The plan"
+        title="Phased, sustainable, and regionally distinct"
+        intro="We’re not racing to scale. Every Blue Horizon site reflects the culture and landscape of its region, while sharing one identity rooted in quality, sustainability, and local partnership."
+        align="center"
+      />
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="bg-canvas py-12 pb-24 lg:pb-32">
+    <div class="container-x">
+      <div class="space-y-10 lg:space-y-16">
+        {phases.map((p, i) => (
+          <article class="grid items-center gap-8 lg:grid-cols-2 lg:gap-16" data-animate>
+            <div class:list={['', i % 2 === 1 && 'lg:order-2']}>
+              <Placeholder src={p.img} alt={p.regions} ratio="16/10" caption={p.regions} />
+            </div>
+            <div>
+              <div class="flex items-center gap-3">
+                <span class="rounded-full bg-bonfire px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
+                  {p.phase}
+                </span>
+                <span class="text-sm font-semibold text-twilight">{p.years}</span>
+              </div>
+              <h3 class="mt-4 font-display text-2xl font-medium text-horizon sm:text-3xl">{p.title}</h3>
+              <p class="mt-2 text-sm font-medium text-charcoal/55">{p.regions}</p>
+              <p class="mt-5 text-lg leading-relaxed text-charcoal/75">{p.body}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Note + CTA -->
+  <section class="bg-horizon py-20 text-center text-white">
+    <div class="container-x">
+      <h2 class="mx-auto max-w-2xl text-3xl font-medium sm:text-4xl" data-animate>
+        Have land in a beautiful place?
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-white/70" data-animate="2">
+        Every Blue Horizon site begins with a local partnership. If you own or know of scenic,
+        accessible land, we’d love to talk.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4" data-animate="3">
+        <Button href="/contact#partner" size="lg">Partner With Us</Button>
+        <Button href="/contact#waitlist" variant="outline-light" size="lg">Join the Waitlist</Button>
+      </div>
+      <p class="mx-auto mt-10 max-w-prose text-xs text-white/40" data-animate="3">
+        Timelines, regions, and phases described here are forward-looking plans and may change as the
+        business develops.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

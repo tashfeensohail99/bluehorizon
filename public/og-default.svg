@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Blue Horizon Glamping">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#0E2A3B"/>
+      <stop offset="0.55" stop-color="#1b4a66"/>
+      <stop offset="1" stop-color="#3E8E9E"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="600" cy="232" r="74" fill="#C8742B"/>
+  <g opacity="0.85">
+    <path d="M0 470 L220 380 L390 450 L620 320 L820 430 L980 360 L1200 440 L1200 630 L0 630 Z" fill="#081a26" opacity="0.55"/>
+    <path d="M0 520 L260 450 L470 500 L700 410 L920 480 L1200 430 L1200 630 L0 630 Z" fill="#050f17" opacity="0.6"/>
+  </g>
+  <text x="600" y="350" text-anchor="middle" font-family="Georgia, serif" font-size="78" font-weight="600" fill="#ffffff">Blue Horizon Glamping</text>
+  <text x="600" y="410" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="30" letter-spacing="6" fill="#E8DFD2">WHERE LUXURY MEETS THE WILD</text>
+</svg>

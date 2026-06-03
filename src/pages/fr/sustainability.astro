@@ -1,0 +1,96 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import Button from '@/components/Button.astro';
+import ecoCabin from '@/assets/regions/eco-cabin.jpg';
+
+const practices = [
+  { title: 'Énergie renouvelable', body: 'L’énergie solaire avec stockage par batterie est prévue pour alimenter l’éclairage, le chauffage et les systèmes d’eau, réduisant la dépendance aux combustibles fossiles.' },
+  { title: 'Conservation de l’eau', body: 'Collecte des eaux de pluie, robinetterie à faible débit et systèmes d’eaux grises conçus pour minimiser le gaspillage.' },
+  { title: 'Réduction des déchets', body: 'Programmes de compostage et de recyclage, avec l’objectif de remplacer les plastiques à usage unique par des solutions biodégradables.' },
+  { title: 'Matériaux à faible impact', body: 'Bois récupéré, bambou et toile choisis pour limiter la perturbation des sols et réduire l’empreinte carbone de chaque site.' },
+  { title: 'Approvisionnement local', body: 'Approvisionnement local en nourriture, décor et mobilier afin de réduire les émissions liées au transport et de soutenir les chaînes d’approvisionnement régionales.' },
+  { title: 'Mesure et transparence', body: 'Un tableau de bord de durabilité prévu pour suivre l’énergie, l’eau et les déchets — pour que nos affirmations restent ancrées dans des données réelles.' },
+];
+---
+
+<BaseLayout
+  title="Durabilité"
+  description="Blue Horizon Glamping est conçu autour de l’énergie renouvelable, de la conservation de l’eau, de la réduction des déchets et de matériaux à faible impact — en évoluant vers des opérations carboneutres d’ici 2030."
+>
+  <PageHero
+    eyebrow="Durabilité"
+    title="Un confort qui respecte le territoire"
+    subtitle="La durabilité n’est pas un détail — elle façonne la conception, la construction et l’exploitation de chaque site Blue Horizon."
+    tone="forest"
+  />
+
+  <section class="bg-mist py-20 lg:py-28">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div data-animate>
+        <SectionHeading
+          eyebrow="Notre approche"
+          title="Conçu pour respecter le territoire"
+          intro="Les voyageurs canadiens recherchent de plus en plus des lieux de séjour responsables. Blue Horizon est bâti pour répondre à cette attente — en alliant un luxe authentique à des opérations à faible impact et à des objectifs honnêtes et mesurables."
+        />
+        <p class="mt-6 leading-relaxed text-charcoal/75">
+          Nous décrivons notre travail environnemental comme des <strong>intentions de conception et des
+          objectifs</strong> plutôt que des affirmations achevées — et nous publierons nos progrès à
+          mesure que les sites entreront en service, afin que nos paroles soient toujours appuyées par
+          nos actes.
+        </p>
+      </div>
+      <div data-animate="2">
+        <Placeholder src={ecoCabin} alt="Chalet rustique à faible impact dans la forêt" ratio="4/3" caption="Conception à faible impact, au plus près de la nature" />
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-canvas py-20 lg:py-28">
+    <div class="container-x">
+      <SectionHeading eyebrow="En pratique" title="Six engagements, intégrés dès le premier jour" align="center" />
+      <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {practices.map((p, i) => (
+          <article class="rounded-2xl bg-white p-8 shadow-card" data-animate={String((i % 3) + 1)}>
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-pine/10 text-pine">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3C8 7 6 10 6 14a6 6 0 0012 0c0-4-2-7-6-11ZM12 21v-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h3 class="mt-5 text-lg font-medium text-horizon">{p.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-charcoal/70">{p.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-horizon py-20 text-white lg:py-28">
+    <div class="container-x text-center">
+      <p class="eyebrow !text-bonfire" data-animate>Notre objectif 2030</p>
+      <h2 class="mx-auto mt-4 max-w-3xl text-3xl font-medium sm:text-4xl lg:text-5xl" data-animate="2">
+        Nous évoluons vers des opérations carboneutres d’ici 2030
+      </h2>
+      <p class="mx-auto mt-6 max-w-2xl text-lg text-white/75" data-animate="3">
+        Grâce à l’énergie renouvelable, à la construction à faible impact, à l’approvisionnement local et
+        à la participation à des programmes de reboisement et de compensation — mesurés en toute
+        transparence à mesure que nous grandissons.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-mist py-16">
+    <div class="container-x">
+      <p class="mx-auto max-w-prose text-center text-sm leading-relaxed text-charcoal/55">
+        Les déclarations environnementales de ce site décrivent notre conception et nos intentions
+        d’exploitation prévues pour les sites en développement. Nous les étaierons et les mettrons à jour
+        avec des données de performance réelles à l’ouverture de chaque emplacement.
+      </p>
+      <div class="mt-8 flex justify-center">
+        <Button href="/fr/contact#waitlist" variant="outline">Suivre nos progrès</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

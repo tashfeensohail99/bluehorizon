@@ -1,0 +1,95 @@
+---
+import { footerNav, socials, site } from '@/data/site';
+import { getLangFromUrl, useTranslations, localizePath } from '@/i18n/ui';
+import LanguageToggle from './LanguageToggle.astro';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+const homeHref = localizePath('/', lang);
+---
+
+<footer class="bg-horizon text-white/80">
+  <div class="container-x py-16 lg:py-20">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_repeat(4,1fr)] lg:gap-12">
+      <!-- Brand + newsletter -->
+      <div>
+        <a href={homeHref} class="flex items-center gap-3" aria-label={`${site.name} — home`}>
+          <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="27" r="11" fill="#C8742B" />
+            <rect x="12" y="40" width="40" height="2.6" rx="1.3" fill="#3E8E9E" />
+            <rect x="17" y="46" width="30" height="2.6" rx="1.3" fill="#2C6E8F" />
+            <rect x="22" y="52" width="20" height="2.6" rx="1.3" fill="#235b7d" />
+          </svg>
+          <span class="font-display text-xl font-semibold text-white">Blue Horizon</span>
+        </a>
+        <p class="mt-5 max-w-sm text-sm leading-relaxed text-white/65">{t('footer.tagline')}</p>
+
+        <form class="mt-6 max-w-sm" data-newsletter aria-label="Newsletter signup">
+          <label for="footer-email" class="text-xs font-medium uppercase tracking-eyebrow text-white/50">
+            {t('footer.newsletter')}
+          </label>
+          <div class="mt-2 flex gap-2">
+            <input
+              id="footer-email"
+              type="email"
+              name="email"
+              required
+              placeholder="you@email.com"
+              class="min-w-0 flex-1 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-bonfire focus:outline-none"
+            />
+            <button type="submit" class="rounded-full bg-bonfire px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-bonfire-600">
+              {t('footer.subscribe')}
+            </button>
+          </div>
+          <p class="mt-2 text-xs text-white/40">{t('footer.newsletterNote')}</p>
+          <p data-newsletter-success class="mt-2 hidden text-sm font-medium text-lake">{t('footer.newsletterSuccess')}</p>
+        </form>
+      </div>
+
+      <!-- Nav columns -->
+      {footerNav.map((col) => (
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-eyebrow text-white/50">{t(col.headingKey as any)}</h3>
+          <ul class="mt-4 space-y-3">
+            {col.items.map((item) => (
+              <li>
+                <a href={localizePath(item.href, lang)} class="text-sm text-white/75 transition-colors hover:text-bonfire">
+                  {t(item.key as any)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 text-sm sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-white/50">© {year} {site.name}. {t('footer.rights')}</p>
+      <div class="flex items-center gap-5">
+        {socials.map((s) => (
+          <a href={s.href} class="text-white/65 transition-colors hover:text-bonfire">{s.label}</a>
+        ))}
+        <span class="h-4 w-px bg-white/15" aria-hidden="true"></span>
+        <LanguageToggle variant="plain" />
+      </div>
+    </div>
+
+    <p class="mt-6 max-w-2xl text-xs leading-relaxed text-white/40">{t('footer.compliance')}</p>
+  </div>
+</footer>
+
+<script>
+  // Demo handler. Connect to your ESP with double opt-in for CASL before launch.
+  document.querySelectorAll('form[data-newsletter]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const success = form.querySelector('[data-newsletter-success]');
+      const email = form.querySelector('input[type=email]') as HTMLInputElement | null;
+      if (email && !email.checkValidity()) { email.reportValidity(); return; }
+      success?.classList.remove('hidden');
+      (form as HTMLFormElement).reset();
+      // TODO: POST to your newsletter endpoint here.
+    });
+  });
+</script>

@@ -1,0 +1,87 @@
+---
+import { getCollection } from 'astro:content';
+import type { ImageMetadata } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import imgMountain from '@/assets/regions/rockies-vista.jpg';
+import imgForest from '@/assets/regions/forest-trail.jpg';
+import imgSunset from '@/assets/regions/moraine-lake-sunrise.jpg';
+import imgLake from '@/assets/regions/moraine-lake.jpg';
+import imgNight from '@/assets/regions/stargazing.jpg';
+import imgAurora from '@/assets/regions/northern-lights.jpg';
+
+const coverFor: Record<string, ImageMetadata> = {
+  mountain: imgMountain, forest: imgForest, sunset: imgSunset,
+  lake: imgLake, night: imgNight, aurora: imgAurora,
+};
+
+const posts = (await getCollection('journal', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const [featured, ...rest] = posts;
+---
+
+<BaseLayout
+  title="Journal"
+  description="Stories, guides, and ideas on luxury glamping, sustainable travel, and exploring Canada's wild places — from Blue Horizon Glamping."
+>
+  <PageHero
+    eyebrow="Journal"
+    title="Stories from the wild"
+    subtitle="Guides, ideas, and inspiration for nature-based travel in Canada — from planning your first glamping trip to the future of eco-luxury."
+    tone="aurora"
+  />
+
+  <section class="bg-mist py-20 lg:py-28">
+    <div class="container-x">
+      {featured && (
+        <a
+          href={`/journal/${featured.id}/`}
+          class="group grid items-center gap-8 rounded-3xl border border-horizon/10 bg-white p-6 shadow-card transition-transform duration-300 ease-smooth hover:-translate-y-1 lg:grid-cols-2 lg:gap-12 lg:p-8"
+          data-animate
+        >
+          <Placeholder src={coverFor[featured.data.tone]} alt={featured.data.title} ratio="16/10" />
+          <div>
+            <div class="flex items-center gap-3 text-xs font-semibold uppercase tracking-eyebrow text-bonfire">
+              <span>{featured.data.category}</span>
+              <span class="text-charcoal/30">·</span>
+              <span class="text-charcoal/50">{featured.data.readMinutes} min read</span>
+            </div>
+            <h2 class="mt-4 font-display text-2xl font-medium text-horizon sm:text-3xl">
+              {featured.data.title}
+            </h2>
+            <p class="mt-4 leading-relaxed text-charcoal/70">{featured.data.description}</p>
+            <p class="mt-6 text-sm font-semibold text-twilight">{fmt(featured.data.pubDate)}</p>
+          </div>
+        </a>
+      )}
+
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+        {rest.map((post, i) => (
+          <a
+            href={`/journal/${post.id}/`}
+            class="group flex flex-col overflow-hidden rounded-2xl border border-horizon/10 bg-white shadow-card transition-transform duration-300 ease-smooth hover:-translate-y-1"
+            data-animate={String((i % 3) + 1)}
+          >
+            <Placeholder src={coverFor[post.data.tone]} alt={post.data.title} ratio="16/10" rounded={false} />
+            <div class="flex flex-1 flex-col p-7">
+              <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-eyebrow text-bonfire">
+                <span>{post.data.category}</span>
+                <span class="text-charcoal/30">·</span>
+                <span class="text-charcoal/50">{post.data.readMinutes} min</span>
+              </div>
+              <h3 class="mt-3 text-lg font-medium text-horizon">{post.data.title}</h3>
+              <p class="mt-2.5 flex-1 text-sm leading-relaxed text-charcoal/70">{post.data.description}</p>
+              <p class="mt-5 text-xs font-semibold text-twilight">{fmt(post.data.pubDate)}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

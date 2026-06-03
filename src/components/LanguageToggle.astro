@@ -1,0 +1,26 @@
+---
+import { getLangFromUrl, basePath, frAvailablePaths } from '@/i18n/ui';
+
+interface Props {
+  variant?: 'header' | 'plain';
+  class?: string;
+}
+const { variant = 'header', class: extra = '' } = Astro.props;
+
+const lang = getLangFromUrl(Astro.url);
+const base = basePath(Astro.url);
+const toEn = base;
+const toFr = frAvailablePaths.has(base) ? `/fr${base === '/' ? '' : base}` : '/fr';
+
+const inactive =
+  variant === 'header'
+    ? 'text-white/60 group-data-[scrolled=true]:text-charcoal/45 hover:text-bonfire group-data-[scrolled=true]:hover:text-bonfire'
+    : 'text-white/55 hover:text-bonfire';
+const sep = variant === 'header' ? 'text-white/30 group-data-[scrolled=true]:text-charcoal/25' : 'text-white/30';
+---
+
+<div class:list={['flex items-center gap-1.5 text-sm font-semibold', extra]} aria-label="Language">
+  <a href={toEn} class:list={[lang === 'en' ? 'text-bonfire' : inactive, 'transition-colors']} aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+  <span class={sep} aria-hidden="true">/</span>
+  <a href={toFr} class:list={[lang === 'fr' ? 'text-bonfire' : inactive, 'transition-colors']} aria-current={lang === 'fr' ? 'true' : undefined}>FR</a>
+</div>

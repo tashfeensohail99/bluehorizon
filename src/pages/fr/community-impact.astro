@@ -1,0 +1,111 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import Button from '@/components/Button.astro';
+import market from '@/assets/regions/market.jpg';
+
+const pillars = [
+  { title: 'Emplois et compétences locaux', body: 'Nous privilégions l’embauche dans les communautés voisines — 8 à 10 postes à temps plein plus des postes saisonniers au site phare, en croissance avec notre expansion — avec formation en hôtellerie, sécurité et opérations durables.' },
+  { title: 'Approvisionnement local', body: 'Une approche de la ferme à la table et l’objectif de nous approvisionner localement pour la majorité de la nourriture, du décor et du mobilier — gardant les dépenses dans la région et soutenant les petits producteurs et artisans.' },
+  { title: 'Collaboration autochtone', body: 'Récits, ateliers culturels et expériences guidées élaborés en véritable partenariat avec les communautés des Premières Nations et métisses locales — avec partage équitable des profits et consentement culturel au cœur de la démarche.' },
+  { title: 'Revitalisation rurale', body: 'En opérant dans des régions pittoresques mais peu développées, nous contribuons à répartir le tourisme au-delà des sites bondés — stimulant les restaurants, boutiques, guides et services à proximité.' },
+];
+
+const commitments = [
+  'Embaucher et former dans les communautés environnantes',
+  'S’approvisionner localement en nourriture, décor et mobilier dans la mesure du possible',
+  'Établir des partenariats respectueux avec les artisans et guides autochtones',
+  'Réinvestir une part des profits dans des initiatives communautaires et environnementales',
+  'Prolonger la saison pour créer des emplois locaux à l’année',
+  'Mesurer et partager notre impact communautaire en toute transparence',
+];
+---
+
+<BaseLayout
+  title="Impact communautaire"
+  description="Blue Horizon Glamping est conçu pour renforcer les communautés qui l’accueillent — par l’emploi local, l’approvisionnement régional et des partenariats respectueux avec les artisans et les Autochtones."
+>
+  <PageHero
+    eyebrow="Impact communautaire"
+    title="Ancré dans la prospérité locale"
+    subtitle="Un tourisme bien fait devrait laisser un lieu plus fort qu’il ne l’a trouvé. Ce principe guide la façon dont Blue Horizon embauche, s’approvisionne et noue des partenariats."
+    tone="sunset"
+  />
+
+  <section class="bg-mist py-20 lg:py-28">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div data-animate>
+        <SectionHeading
+          eyebrow="Pourquoi c’est important"
+          title="Un pôle économique local, pas un complexe détaché"
+          intro="Chaque site Blue Horizon est conçu pour faire circuler les revenus au sein de sa communauté — en embauchant localement, en achetant localement et en s’associant aux personnes qui connaissent le mieux le territoire."
+        />
+        <p class="mt-6 leading-relaxed text-charcoal/75">
+          La croissance touristique du Canada s’est longtemps concentrée dans les villes, laissant de
+          côté de nombreuses régions rurales et riches en nature. Nous y voyons une occasion : apporter
+          un développement inclusif et durable à des zones pittoresques — et veiller à ce que les
+          retombées y restent.
+        </p>
+      </div>
+      <div data-animate="2">
+        <Placeholder src={market} alt="Produits locaux frais dans un marché fermier" ratio="4/3" caption="Agriculteurs, artisans et partenaires culturels locaux" />
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-canvas py-20 lg:py-28">
+    <div class="container-x">
+      <SectionHeading eyebrow="Quatre façons de contribuer" title="Intégrées au modèle d’affaires" align="center" />
+      <div class="mt-14 grid gap-6 sm:grid-cols-2">
+        {pillars.map((p, i) => (
+          <article class="rounded-2xl bg-white p-8 shadow-card" data-animate={String((i % 2) + 1)}>
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-twilight/10 text-twilight">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 21s-7-4.35-7-10a7 7 0 0114 0c0 5.65-7 10-7 10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                <circle cx="12" cy="11" r="2.5" stroke="currentColor" stroke-width="1.6" />
+              </svg>
+            </span>
+            <h3 class="mt-5 text-xl font-medium text-horizon">{p.title}</h3>
+            <p class="mt-3 leading-relaxed text-charcoal/70">{p.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-horizon py-20 text-white lg:py-28">
+    <div class="container-x">
+      <SectionHeading light eyebrow="Nos engagements" title="Ce à quoi nous nous tenons" />
+      <div class="mt-12 grid gap-4 sm:grid-cols-2">
+        {commitments.map((c, i) => (
+          <div class="flex items-start gap-3 rounded-xl border border-white/15 bg-white/5 p-6" data-animate={String((i % 2) + 1)}>
+            <svg class="mt-0.5 shrink-0 text-bonfire" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="text-white/85">{c}</span>
+          </div>
+        ))}
+      </div>
+      <p class="mt-8 max-w-prose text-sm text-white/50">
+        Les chiffres reflètent nos cibles de planification pour le site phare et sont destinés à évoluer
+        de façon responsable à mesure que nous grandissons.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-mist py-20 text-center">
+    <div class="container-x">
+      <h2 class="mx-auto max-w-2xl font-display text-3xl font-medium text-horizon sm:text-4xl" data-animate>
+        Vous êtes un partenaire local ?
+      </h2>
+      <p class="mx-auto mt-4 max-w-lg text-charcoal/70" data-animate="2">
+        Agriculteurs, artisans, guides, organisations autochtones et propriétaires fonciers — nous serions ravis de travailler avec vous.
+      </p>
+      <div class="mt-8 flex justify-center" data-animate="3">
+        <Button href="/fr/contact#partner" size="lg">Devenir partenaire</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

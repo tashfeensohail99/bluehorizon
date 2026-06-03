@@ -1,0 +1,104 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import Button from '@/components/Button.astro';
+import rockiesVista from '@/assets/regions/rockies-vista.jpg';
+import ontarioLake from '@/assets/regions/ontario-lake.jpg';
+import coastal from '@/assets/regions/coastal.jpg';
+
+const phases = [
+  {
+    phase: 'Phase un',
+    years: 'Années 1–2',
+    title: 'Établir le site phare',
+    regions: 'Colombie-Britannique ou Alberta',
+    body: 'Nous lançons notre premier site dans l’une des régions les plus spectaculaires du Canada — en perfectionnant l’expérience client, en bâtissant la marque et en créant une communauté fidèle. Le site phare devient le modèle de tout ce qui suit.',
+    tone: 'mountain',
+    img: rockiesVista,
+  },
+  {
+    phase: 'Phase deux',
+    years: 'Années 3–5',
+    title: 'Expansion régionale',
+    regions: 'Ontario · Nouvelle-Écosse · Québec',
+    body: 'Une fois le site phare stabilisé, nous nous étendons à deux autres provinces, près de destinations prisées — pensez à Muskoka, au Cabot Trail ou aux Laurentides — chacune adaptée à la culture et au paysage locaux tout en conservant le même standard de service et de durabilité.',
+    tone: 'forest',
+    img: ontarioLake,
+  },
+  {
+    phase: 'Phase trois',
+    years: 'Années 6–10',
+    title: 'Réseau national',
+    regions: 'Cinq à sept provinces',
+    body: 'Blue Horizon devient une marque nationale avec un bureau de soutien central, une qualité constante d’un site à l’autre et des innovations comme le glamping mobile et éphémère — toujours à faible densité, à forte valeur et ancré dans un tourisme responsable.',
+    tone: 'aurora',
+    img: coastal,
+  },
+];
+---
+
+<BaseLayout
+  title="Emplacements futurs"
+  description="Le plan de croissance progressive de Blue Horizon Glamping — d’un site phare en Colombie-Britannique ou en Alberta vers un réseau national de destinations éco-luxueuses partout au Canada."
+>
+  <PageHero
+    eyebrow="Emplacements futurs"
+    title="Une vision nationale, bâtie un site à la fois"
+    subtitle="Notre croissance est délibérée : chaque emplacement doit atteindre sa maturité avant que le suivant ne commence — pour que qualité, durabilité et communauté passent toujours en premier."
+    tone="aurora"
+  />
+
+  <section class="bg-mist py-20 lg:py-24">
+    <div class="container-x">
+      <SectionHeading
+        eyebrow="Le plan"
+        title="Progressive, durable et régionalement distincte"
+        intro="Nous ne courons pas après l’échelle. Chaque site Blue Horizon reflète la culture et le paysage de sa région, tout en partageant une identité ancrée dans la qualité, la durabilité et le partenariat local."
+        align="center"
+      />
+    </div>
+  </section>
+
+  <section class="bg-canvas py-12 pb-24 lg:pb-32">
+    <div class="container-x">
+      <div class="space-y-10 lg:space-y-16">
+        {phases.map((p, i) => (
+          <article class="grid items-center gap-8 lg:grid-cols-2 lg:gap-16" data-animate>
+            <div class:list={['', i % 2 === 1 && 'lg:order-2']}>
+              <Placeholder src={p.img} alt={p.regions} ratio="16/10" caption={p.regions} />
+            </div>
+            <div>
+              <div class="flex items-center gap-3">
+                <span class="rounded-full bg-bonfire px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">{p.phase}</span>
+                <span class="text-sm font-semibold text-twilight">{p.years}</span>
+              </div>
+              <h3 class="mt-4 font-display text-2xl font-medium text-horizon sm:text-3xl">{p.title}</h3>
+              <p class="mt-2 text-sm font-medium text-charcoal/55">{p.regions}</p>
+              <p class="mt-5 text-lg leading-relaxed text-charcoal/75">{p.body}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-horizon py-20 text-center text-white">
+    <div class="container-x">
+      <h2 class="mx-auto max-w-2xl text-3xl font-medium sm:text-4xl" data-animate>Vous avez un terrain dans un bel endroit ?</h2>
+      <p class="mx-auto mt-4 max-w-xl text-white/70" data-animate="2">
+        Chaque site Blue Horizon commence par un partenariat local. Si vous possédez ou connaissez un
+        terrain pittoresque et accessible, parlons-en.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4" data-animate="3">
+        <Button href="/fr/contact#partner" size="lg">Devenir partenaire</Button>
+        <Button href="/fr/contact#waitlist" variant="outline-light" size="lg">Rejoindre la liste</Button>
+      </div>
+      <p class="mx-auto mt-10 max-w-prose text-xs text-white/40" data-animate="3">
+        Les échéanciers, régions et phases décrits ici sont des plans prospectifs et peuvent évoluer à
+        mesure que l’entreprise se développe.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

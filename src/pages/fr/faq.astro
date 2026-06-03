@@ -1,0 +1,74 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Button from '@/components/Button.astro';
+
+const faqs = [
+  { q: 'Qu’est-ce que le glamping ?', a: 'Le glamping — « camping glamour » — préserve la magie du plein air tout en remplaçant l’inconfort par de vrais lits, des salles de bain privées, la climatisation et un design soigné. Chez Blue Horizon, c’est plus proche d’un hôtel boutique qui se trouve en pleine nature.' },
+  { q: 'Qu’est-ce qui est inclus dans un séjour ?', a: 'Chaque tente comprend une salle de bain privée attenante, une literie haut de gamme ainsi que le chauffage et la climatisation. Les séjours offrent aussi une cuisine gastronomique sur place, et des activités guidées et expériences de bien-être en option. Les inclusions précises seront confirmées au lancement.' },
+  { q: 'Blue Horizon est-il ouvert à l’année ?', a: 'C’est le plan. Nos tentes quatre saisons sont conçues avec isolation et chauffage afin d’offrir des expériences hivernales — raquette, observation des étoiles au spa et cuisine chaleureuse de style nordique — en plus de la saison estivale.' },
+  { q: 'Où se trouvera le premier site ?', a: 'Notre site phare est prévu en Colombie-Britannique ou en Alberta — choisies pour leur accessibilité et leurs paysages spectaculaires. Les emplacements futurs s’étendront à d’autres provinces au fil du temps.' },
+  { q: 'Comment réserver ? Quand les réservations ouvrent-elles ?', a: 'Les réservations ne sont pas encore ouvertes — nous sommes en phase de prélancement. La meilleure façon d’être parmi les premiers est de rejoindre notre liste d’attente ; nous y partagerons les dates de lancement et les offres réservées aux premiers clients avant tout le monde.' },
+  { q: 'Combien cela coûte-t-il ?', a: 'Nous proposerons des forfaits saisonniers premium en trois catégories — Standard, Deluxe et Suite Signature — plutôt que des tarifs fixes par nuit. La tarification de lancement sera d’abord communiquée à notre liste d’attente.' },
+  { q: 'Le site est-il accessible ?', a: 'L’accessibilité nous tient à cœur, sur place comme en ligne. Nous concevons en tenant compte de l’accessibilité et publierons les détails précis pour le site phare à mesure de sa construction.' },
+  { q: 'Puis-je amener mon animal ?', a: 'Les politiques relatives aux animaux seront confirmées à l’approche du lancement. Rejoignez la liste d’attente et nous vous tiendrons informé une fois les détails finalisés.' },
+  { q: 'Y a-t-il le Wi-Fi et de la connectivité ?', a: 'Nous cherchons à équilibrer le confort moderne et la véritable évasion. Les détails de connectivité pour le site phare seront communiqués avant l’ouverture.' },
+  { q: 'Accueillez-vous des groupes, mariages ou retraites d’entreprise ?', a: 'Oui — nous concevons des forfaits flexibles pour les retraites d’entreprise, les petits mariages, les camps de bien-être et les escapades familiales. Contactez-nous via notre formulaire de partenariat pour entamer la conversation.' },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: 'fr-CA',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="FAQ"
+  description="Réponses aux questions fréquentes sur Blue Horizon Glamping — ce qui est inclus, l’ouverture des réservations, les saisons, l’accessibilité, les groupes et plus."
+>
+  <PageHero
+    eyebrow="FAQ"
+    title="Bonnes questions, réponses honnêtes"
+    subtitle="Tout ce que nous pouvons vous dire pour l’instant sur un séjour chez Blue Horizon. Vous ne trouvez pas votre question ? Demandez-nous."
+    tone="mountain"
+  />
+
+  <section class="bg-mist py-20 lg:py-28">
+    <div class="container-x">
+      <div class="mx-auto max-w-3xl space-y-4">
+        {faqs.map((f, i) => (
+          <details class="group rounded-2xl border border-horizon/10 bg-white px-6 shadow-card open:shadow-soft" data-animate={String((i % 4) + 1)}>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-display text-lg font-medium text-horizon marker:hidden">
+              {f.q}
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-horizon/5 text-twilight transition-transform duration-300 group-open:rotate-45">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </span>
+            </summary>
+            <p class="pb-6 leading-relaxed text-charcoal/75">{f.a}</p>
+          </details>
+        ))}
+      </div>
+
+      <div class="mx-auto mt-12 max-w-3xl rounded-2xl bg-canvas p-8 text-center sm:p-10">
+        <h2 class="font-display text-2xl font-medium text-horizon">Encore curieux ?</h2>
+        <p class="mx-auto mt-3 max-w-md text-charcoal/70">
+          Nous répondons volontiers à tout. Rejoignez la liste d’attente pour des nouvelles, ou contactez-nous directement.
+        </p>
+        <div class="mt-7 flex flex-wrap justify-center gap-4">
+          <Button href="/fr/contact#waitlist">Rejoindre la liste</Button>
+          <Button href="/fr/contact" variant="outline">Nous contacter</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+</BaseLayout>

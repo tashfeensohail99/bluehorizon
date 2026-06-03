@@ -1,0 +1,92 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Placeholder from '@/components/Placeholder.astro';
+
+const shots = [
+  { tone: 'mountain', ratio: '4/5', caption: 'Tentes encadrées par les montagnes' },
+  { tone: 'sunset', ratio: '4/3', caption: 'Heure dorée sur la vallée' },
+  { tone: 'forest', ratio: '4/3', caption: 'Implanté parmi les arbres' },
+  { tone: 'night', ratio: '4/5', caption: 'Observation des étoiles depuis la terrasse' },
+  { tone: 'lake', ratio: '4/3', caption: 'Matins au bord du lac' },
+  { tone: 'aurora', ratio: '4/3', caption: 'Ciels du Nord' },
+  { tone: 'sunset', ratio: '4/5', caption: 'Soirées au coin du feu' },
+  { tone: 'forest', ratio: '4/3', caption: 'Sentiers forestiers guidés' },
+  { tone: 'mountain', ratio: '4/3', caption: 'Cuisine de la ferme à la table' },
+] as const;
+---
+
+<BaseLayout
+  title="Galerie"
+  description="Un premier aperçu de l’expérience Blue Horizon Glamping — visuels conceptuels de nos tentes, paysages, gastronomie et aventures prévus au Canada."
+>
+  <PageHero
+    eyebrow="Galerie"
+    title="Un premier aperçu"
+    subtitle="Un aperçu visuel de l’expérience Blue Horizon. Ce sont des visuels conceptuels de nos sites prévus — la vraie photographie suivra à mesure que notre site phare prendra vie."
+    tone="lake"
+  />
+
+  <section class="bg-mist py-20 lg:py-28">
+    <div class="container-x">
+      <div class="columns-1 gap-6 sm:columns-2 lg:columns-3 [&>*]:mb-6">
+        {shots.map((s) => (
+          <button
+            type="button"
+            class="block w-full break-inside-avoid overflow-hidden rounded-2xl shadow-card transition-transform duration-300 ease-smooth hover:-translate-y-1 focus-visible:outline-none"
+            data-lightbox
+            aria-label={`Agrandir : ${s.caption}`}
+          >
+            <Placeholder tone={s.tone} ratio={s.ratio} caption={s.caption} label="Image conceptuelle" />
+          </button>
+        ))}
+      </div>
+      <p class="mt-12 text-center text-sm text-charcoal/55">
+        Toutes les images présentées sont conceptuelles et représentatives de l’expérience prévue.
+      </p>
+    </div>
+  </section>
+
+  <div
+    id="lightbox"
+    class="invisible fixed inset-0 z-[60] flex items-center justify-center bg-horizon/90 p-6 opacity-0 backdrop-blur-sm transition-opacity duration-300"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Visionneuse d’images"
+  >
+    <button id="lightbox-close" class="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20" aria-label="Fermer">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
+    <div id="lightbox-content" class="w-full max-w-2xl"></div>
+  </div>
+</BaseLayout>
+
+<script>
+  const lb = document.getElementById('lightbox');
+  const content = document.getElementById('lightbox-content');
+  const close = document.getElementById('lightbox-close');
+
+  const open = (figureHtml: string) => {
+    if (!lb || !content) return;
+    content.innerHTML = figureHtml;
+    lb.classList.remove('invisible', 'opacity-0');
+    document.body.style.overflow = 'hidden';
+  };
+  const hide = () => {
+    if (!lb) return;
+    lb.classList.add('invisible', 'opacity-0');
+    document.body.style.overflow = '';
+  };
+
+  document.querySelectorAll('[data-lightbox]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const fig = btn.querySelector('figure');
+      if (fig) open(fig.outerHTML);
+    });
+  });
+  close?.addEventListener('click', hide);
+  lb?.addEventListener('click', (e) => { if (e.target === lb) hide(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+</script>

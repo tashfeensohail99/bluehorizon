@@ -1,0 +1,82 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Button from '@/components/Button.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import { tiers } from '@/data/accommodation';
+
+// See src/pages/book.astro for the booking-engine integration notes.
+const BOOKING_ENABLED = false;
+const tierTones = ['lake', 'sunset', 'night'] as const;
+---
+
+<BaseLayout
+  title="Réserver votre séjour"
+  description="Réservez un séjour de glamping de luxe chez Blue Horizon. Les réservations ouvrent bientôt — rejoignez la liste d’attente pour les dates de lancement et un accès prioritaire."
+>
+  <PageHero
+    eyebrow="Réservations"
+    title="Réservez votre escapade"
+    subtitle="La réservation en temps réel arrive bientôt. En attendant, rejoignez la liste d’attente pour un accès prioritaire et des offres réservées aux premiers clients."
+    tone="sunset"
+  />
+
+  <section class="bg-mist py-20 lg:py-28">
+    <div class="container-x">
+      {BOOKING_ENABLED ? (
+        <div id="booking-widget" class="mx-auto max-w-4xl"></div>
+      ) : (
+        <div class="mx-auto max-w-2xl rounded-3xl border border-bonfire/30 bg-white p-8 text-center shadow-card sm:p-12" data-animate>
+          <span class="inline-flex items-center gap-2 rounded-full bg-bonfire/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-eyebrow text-bonfire">
+            Bientôt disponible
+          </span>
+          <h2 class="mt-5 font-display text-3xl font-medium text-horizon">Les réservations ne sont pas encore ouvertes</h2>
+          <p class="mx-auto mt-4 max-w-md leading-relaxed text-charcoal/70">
+            Nous peaufinons notre site phare. Rejoignez la liste d’attente et vous serez parmi les
+            premiers à réserver — avec des tarifs réservés à nos tout premiers soutiens.
+          </p>
+          <div class="mt-8 flex flex-wrap justify-center gap-4">
+            <Button href="/fr/contact#waitlist" size="lg">Rejoindre la liste</Button>
+            <Button href="/fr/accommodation" variant="outline" size="lg">Voir l’hébergement</Button>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="bg-canvas py-20 lg:py-28">
+    <div class="container-x">
+      <SectionHeading
+        eyebrow="Ce que vous pourrez réserver"
+        title="Trois catégories, prêtes à réserver"
+        intro="À l’ouverture des réservations, vous choisirez votre catégorie, vos dates et vos expériences additionnelles en quelques clics."
+        align="center"
+      />
+      <div class="mt-14 grid gap-6 lg:grid-cols-3">
+        {tiers.map((tier, i) => (
+          <article
+            class:list={[
+              'flex flex-col overflow-hidden rounded-2xl border bg-white shadow-card',
+              tier.featured ? 'border-bonfire/40' : 'border-horizon/10',
+            ]}
+            data-animate={String(i + 1)}
+          >
+            <Placeholder src={tier.img} alt={`Tente de glamping ${tier.name_fr}`} ratio="16/10" rounded={false} caption={`Tente ${tier.name_fr}`} />
+            <div class="flex flex-1 flex-col p-7">
+              <h3 class="font-display text-xl font-medium text-horizon">{tier.name_fr}</h3>
+              <p class="mt-1 text-sm text-bonfire">{tier.tagline_fr}</p>
+              <p class="mt-3 flex-1 text-sm leading-relaxed text-charcoal/70">{tier.description_fr}</p>
+              <button type="button" disabled class="mt-6 cursor-not-allowed rounded-full border border-horizon/15 px-5 py-3 text-sm font-semibold text-charcoal/40" aria-disabled="true">
+                Choisir les dates — bientôt disponible
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="mt-10 text-center text-sm text-charcoal/55">
+        Les forfaits saisonniers, la tarification et les disponibilités en temps réel apparaîtront ici au lancement.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

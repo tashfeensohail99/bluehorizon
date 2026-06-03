@@ -1,0 +1,63 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { site } from '@/data/site';
+---
+
+<BaseLayout title="Privacy Policy" description="How Blue Horizon Glamping collects, uses, and protects your personal information." noindex>
+  <PageHero eyebrow="Legal" title="Privacy Policy" tone="night" />
+
+  <section class="bg-mist py-16 lg:py-24">
+    <div class="container-x">
+      <div class="legal">
+        <p><em>Last updated: this is a starting template. Have it reviewed by a Canadian privacy professional before launch.</em></p>
+
+        <p>
+          Blue Horizon Glamping (“we”, “us”) respects your privacy. This policy explains what personal
+          information we collect, why, and how we handle it, consistent with Canada’s
+          <em>Personal Information Protection and Electronic Documents Act</em> (PIPEDA) and applicable
+          provincial privacy laws.
+        </p>
+
+        <h2>Information we collect</h2>
+        <p>We only collect what you give us through our forms, such as:</p>
+        <ul>
+          <li>Your name and email address (waitlist and partner inquiries)</li>
+          <li>Optional details you provide (region of interest, how you’re travelling, your message)</li>
+          <li>Basic, privacy-respecting analytics about how the site is used</li>
+        </ul>
+
+        <h2>How we use it</h2>
+        <ul>
+          <li>To send you the launch updates and offers you asked for</li>
+          <li>To respond to partnership and general inquiries</li>
+          <li>To understand and improve our website</li>
+        </ul>
+        <p>We do not sell your personal information.</p>
+
+        <h2>Your consent (and how to withdraw it)</h2>
+        <p>
+          We email you only with your consent, and every message includes an unsubscribe link, in line
+          with Canada’s Anti-Spam Legislation (CASL). You can withdraw consent or ask us to access,
+          correct, or delete your information at any time by emailing
+          <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+
+        <h2>Data retention &amp; security</h2>
+        <p>
+          We keep your information only as long as needed for the purposes above, and we use reasonable
+          safeguards to protect it.
+        </p>
+
+        <h2>Contact</h2>
+        <p>Questions about your privacy? Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+        <p class="note">
+          ⚠️ Template notice: This page is a non-binding starting point generated for the pre-launch
+          site. Replace the placeholders and have a qualified professional confirm PIPEDA/CASL
+          compliance before you collect real data.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

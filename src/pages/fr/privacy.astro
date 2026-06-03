@@ -1,0 +1,63 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { site } from '@/data/site';
+---
+
+<BaseLayout title="Politique de confidentialité" description="Comment Blue Horizon Glamping recueille, utilise et protège vos renseignements personnels." noindex>
+  <PageHero eyebrow="Légal" title="Politique de confidentialité" tone="night" />
+
+  <section class="bg-mist py-16 lg:py-24">
+    <div class="container-x">
+      <div class="legal">
+        <p><em>Dernière mise à jour : ceci est un modèle de départ. Faites-le réviser par un professionnel canadien de la protection de la vie privée avant le lancement.</em></p>
+
+        <p>
+          Blue Horizon Glamping (« nous ») respecte votre vie privée. Cette politique explique quels
+          renseignements personnels nous recueillons, pourquoi, et comment nous les traitons,
+          conformément à la <em>Loi sur la protection des renseignements personnels et les documents
+          électroniques</em> (LPRPDE) du Canada et aux lois provinciales applicables.
+        </p>
+
+        <h2>Renseignements que nous recueillons</h2>
+        <p>Nous recueillons uniquement ce que vous nous fournissez via nos formulaires, par exemple :</p>
+        <ul>
+          <li>Votre nom et votre adresse courriel (liste d’attente et demandes de partenariat)</li>
+          <li>Les détails facultatifs que vous fournissez (région d’intérêt, type de voyage, votre message)</li>
+          <li>Des données d’analyse de base et respectueuses de la vie privée sur l’utilisation du site</li>
+        </ul>
+
+        <h2>Comment nous les utilisons</h2>
+        <ul>
+          <li>Pour vous envoyer les nouvelles du lancement et les offres que vous avez demandées</li>
+          <li>Pour répondre aux demandes de partenariat et aux demandes générales</li>
+          <li>Pour comprendre et améliorer notre site web</li>
+        </ul>
+        <p>Nous ne vendons pas vos renseignements personnels.</p>
+
+        <h2>Votre consentement (et comment le retirer)</h2>
+        <p>
+          Nous ne vous écrivons qu’avec votre consentement, et chaque message comprend un lien de
+          désabonnement, conformément à la Loi canadienne anti-pourriel (LCAP). Vous pouvez retirer
+          votre consentement ou demander l’accès, la correction ou la suppression de vos renseignements à
+          tout moment en écrivant à <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+
+        <h2>Conservation et sécurité des données</h2>
+        <p>
+          Nous ne conservons vos renseignements que le temps nécessaire aux fins ci-dessus, et nous
+          utilisons des mesures de protection raisonnables.
+        </p>
+
+        <h2>Contact</h2>
+        <p>Des questions sur votre vie privée ? Écrivez à <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+        <p class="note">
+          ⚠️ Avis de modèle : cette page est un point de départ non contraignant généré pour le site de
+          prélancement. Remplacez les éléments génériques et faites confirmer la conformité à la
+          LPRPDE/LCAP par un professionnel qualifié avant de recueillir de vraies données.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

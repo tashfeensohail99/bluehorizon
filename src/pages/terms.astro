@@ -1,0 +1,57 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { site } from '@/data/site';
+---
+
+<BaseLayout title="Terms of Use" description="The terms that govern your use of the Blue Horizon Glamping website." noindex>
+  <PageHero eyebrow="Legal" title="Terms of Use" tone="night" />
+
+  <section class="bg-mist py-16 lg:py-24">
+    <div class="container-x">
+      <div class="legal">
+        <p><em>Last updated: this is a starting template. Have it reviewed by a lawyer before launch.</em></p>
+
+        <p>
+          Welcome to Blue Horizon Glamping. By using this website you agree to these terms. If you do
+          not agree, please do not use the site.
+        </p>
+
+        <h2>Pre-launch information</h2>
+        <p>
+          Blue Horizon Glamping is in development. Content on this site — including descriptions,
+          imagery, locations, packages, and timelines — is provided for general information and is
+          subject to change. Imagery is conceptual and representative, not photographs of a completed
+          property. Nothing here is an offer, booking confirmation, or guarantee of availability or price.
+        </p>
+
+        <h2>Use of the site</h2>
+        <ul>
+          <li>Use the site lawfully and don’t attempt to disrupt or misuse it.</li>
+          <li>Don’t submit false information or other people’s personal data without permission.</li>
+          <li>All branding, text, and design are the property of Blue Horizon Glamping.</li>
+        </ul>
+
+        <h2>Forms &amp; communications</h2>
+        <p>
+          When you join the waitlist or send an inquiry, you consent to us contacting you about that
+          request. See our <a href="/privacy">Privacy Policy</a> for details.
+        </p>
+
+        <h2>Limitation of liability</h2>
+        <p>
+          The site is provided “as is.” To the extent permitted by law, Blue Horizon Glamping is not
+          liable for any loss arising from your use of, or reliance on, the site’s content.
+        </p>
+
+        <h2>Contact</h2>
+        <p>Questions about these terms? Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+        <p class="note">
+          ⚠️ Template notice: This is a non-binding starting point for the pre-launch site. Have a
+          qualified lawyer adapt it to your business before launch.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

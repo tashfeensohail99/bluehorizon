@@ -1,0 +1,70 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import WaitlistForm from '@/components/WaitlistForm.astro';
+import PartnerForm from '@/components/PartnerForm.astro';
+import { site } from '@/data/site';
+---
+
+<BaseLayout
+  title="Contact & Waitlist"
+  description="Join the Blue Horizon Glamping waitlist for launch updates and founding-guest offers, or reach out about land, tourism, supplier, and investment partnerships."
+>
+  <PageHero
+    eyebrow="Contact"
+    title="Let’s stay in touch"
+    subtitle="Whether you’re a future guest or a potential partner, we’d love to hear from you."
+    tone="sunset"
+  />
+
+  <!-- Waitlist -->
+  <section id="waitlist" class="scroll-mt-24 bg-mist py-20 lg:py-28">
+    <div class="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <div data-animate>
+        <SectionHeading
+          eyebrow="Future guests"
+          title="Join the waitlist"
+          intro="Be among the first to book. We’ll send launch dates, founding-guest offers, and a first look at our flagship site — nothing else."
+        />
+        <ul class="mt-8 space-y-3 text-sm text-charcoal/75">
+          {['Priority access when bookings open', 'Founding-guest offers', 'Occasional, on-brand updates only'].map((p) => (
+            <li class="flex items-start gap-3">
+              <svg class="mt-0.5 shrink-0 text-bonfire" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>{p}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="rounded-3xl border border-horizon/10 bg-white p-7 shadow-card sm:p-9" data-animate="2">
+        <WaitlistForm />
+      </div>
+    </div>
+  </section>
+
+  <!-- Partner -->
+  <section id="partner" class="scroll-mt-24 bg-canvas py-20 lg:py-28">
+    <div class="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <div data-animate>
+        <SectionHeading
+          eyebrow="Partner with us"
+          title="Build Blue Horizon with us"
+          intro="We’re actively seeking collaborators — landowners, tourism boards, local suppliers and artisans, Indigenous partners, investors, and press."
+        />
+        <p class="mt-6 leading-relaxed text-charcoal/75">
+          If you have land in a scenic, accessible region, a community connection, or an idea for
+          working together, tell us about it. Every great Blue Horizon site starts with a local partnership.
+        </p>
+        <p class="mt-6 text-sm text-charcoal/60">
+          Prefer email? Reach us at
+          <a href={`mailto:${site.email}`} class="font-semibold text-twilight underline-offset-4 hover:underline">{site.email}</a>.
+        </p>
+      </div>
+      <div class="rounded-3xl border border-horizon/10 bg-white p-7 shadow-card sm:p-9" data-animate="2">
+        <PartnerForm />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

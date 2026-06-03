@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/Button.astro';
+---
+
+<BaseLayout title="Page not found" noindex>
+  <section
+    class="relative isolate flex min-h-[80svh] items-center overflow-hidden"
+    style="background:linear-gradient(155deg,#081a26 0%,#0E2A3B 45%,#1b4a66 120%);"
+  >
+    <svg class="absolute inset-x-0 bottom-0 h-1/2 w-full opacity-25" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 150 L80 110 L150 145 L230 85 L300 135 L360 105 L400 140 L400 200 L0 200 Z" fill="#050f17" opacity="0.6" />
+    </svg>
+    <div class="container-x relative text-center">
+      <p class="eyebrow text-bonfire">Lost in the wild</p>
+      <h1 class="mt-4 font-display text-6xl font-medium text-white sm:text-8xl">404</h1>
+      <p class="mx-auto mt-5 max-w-md text-lg text-white/75">
+        This trail doesn’t lead anywhere — but the horizon is just back home.
+      </p>
+      <div class="mt-9 flex flex-wrap justify-center gap-4">
+        <Button href="/" size="lg">Back to Home</Button>
+        <Button href="/contact#waitlist" variant="outline-light" size="lg">Join the Waitlist</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

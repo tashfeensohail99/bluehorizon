@@ -1,0 +1,80 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import Button from '@/components/Button.astro';
+import { experiences } from '@/data/experiences';
+
+const expTones = ['mountain', 'sunset', 'forest', 'lake', 'aurora', 'night'] as const;
+
+const packages = [
+  { name: 'Stay & Explore', body: 'Accommodation paired with a guided outdoor adventure — hike, kayak, or wildlife-watch by day, unwind by the fire at night.' },
+  { name: 'Romantic Escape', body: 'A private, panoramic Signature Suite with a curated dinner and a slow, restorative pace for two.' },
+  { name: 'Adventure Weekend', body: 'A weekend built around the wild — guided activities, hearty farm-to-table meals, and stargazing.' },
+  { name: 'Corporate Retreat', body: 'Tailored team gatherings with private lodging, catering, and workshop-friendly spaces in nature.' },
+];
+---
+
+<BaseLayout
+  title="Experiences"
+  description="Luxury accommodation, gourmet farm-to-table dining, guided adventure, wellness, events, and cultural experiences at Blue Horizon Glamping."
+>
+  <PageHero
+    eyebrow="Experiences"
+    title="Six ways to feel at home in the wild"
+    subtitle="Every Blue Horizon stay blends comfort, discovery, and connection — curated around the place you’re in and the people who call it home."
+    tone="forest"
+  />
+
+  <section class="bg-mist py-20 lg:py-28">
+    <div class="container-x space-y-16 lg:space-y-24">
+      {experiences.map((exp, i) => (
+        <article class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div class:list={['', i % 2 === 1 && 'lg:order-2']} data-animate>
+            <Placeholder src={exp.img} alt={exp.title} ratio="4/3" />
+          </div>
+          <div data-animate="2">
+            <span class="eyebrow text-bonfire">{`0${i + 1}`}</span>
+            <h2 class="mt-3 font-display text-3xl font-medium text-horizon sm:text-4xl">{exp.title}</h2>
+            <p class="mt-5 text-lg leading-relaxed text-charcoal/75">{exp.blurb}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Sample packages -->
+  <section class="bg-canvas py-20 lg:py-28">
+    <div class="container-x">
+      <SectionHeading
+        eyebrow="Curated packages"
+        title="Ways to put it all together"
+        intro="Bundled experiences make planning effortless. Final packages and seasonal pricing will be shared at launch."
+        align="center"
+      />
+      <div class="mx-auto mt-14 grid max-w-5xl gap-6 sm:grid-cols-2">
+        {packages.map((pkg, i) => (
+          <article class="rounded-2xl bg-white p-8 shadow-card" data-animate={String((i % 2) + 1)}>
+            <h3 class="font-display text-xl font-medium text-horizon">{pkg.name}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-charcoal/70">{pkg.body}</p>
+          </article>
+        ))}
+      </div>
+      <p class="mt-10 text-center text-sm text-charcoal/55">
+        Pricing on request — <a href="/contact#waitlist" class="font-semibold text-bonfire underline-offset-4 hover:underline">join the waitlist for launch rates</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-horizon py-20 text-center text-white">
+    <div class="container-x">
+      <h2 class="mx-auto max-w-2xl text-3xl font-medium sm:text-4xl" data-animate>Ready to start dreaming?</h2>
+      <p class="mx-auto mt-4 max-w-lg text-white/70" data-animate="2">Be first to know when bookings open.</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4" data-animate="3">
+        <Button href="/contact#waitlist" size="lg">Join the Waitlist</Button>
+        <Button href="/gallery" variant="outline-light" size="lg">See the Gallery</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

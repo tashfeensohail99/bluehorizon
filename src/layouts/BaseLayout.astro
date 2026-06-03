@@ -1,0 +1,106 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/inter';
+import '@/styles/global.css';
+
+import SEO from '@/components/SEO.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { site } from '@/data/site';
+import { getLangFromUrl, basePath, frAvailablePaths } from '@/i18n/ui';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const { title, description, image, noindex } = Astro.props;
+
+const lang = getLangFromUrl(Astro.url);
+const base = basePath(Astro.url);
+const hasFr = frAvailablePaths.has(base);
+const enHref = new URL(base, site.domain).href;
+const frHref = new URL(`/fr${base === '/' ? '' : base}`, site.domain).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0E2A3B" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <SEO title={title} description={description} image={image} noindex={noindex} />
+    {hasFr && (
+      <Fragment>
+        <link rel="alternate" hreflang="en" href={enHref} />
+        <link rel="alternate" hreflang="fr" href={frHref} />
+        <link rel="alternate" hreflang="x-default" href={enHref} />
+      </Fragment>
+    )}
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-horizon focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Skip to content
+    </a>
+
+    <Header />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script>
+      // Enable progressive-enhancement hooks
+      document.documentElement.classList.add('js');
+
+      // Scroll-reveal
+      const reveal = () => {
+        const els = document.querySelectorAll('[data-animate]');
+        if (!('IntersectionObserver' in window)) {
+          els.forEach((el) => el.classList.add('in-view'));
+          return;
+        }
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -10% 0px', threshold: 0.1 }
+        );
+        els.forEach((el) => io.observe(el));
+      };
+      reveal();
+
+      // Centralized lead-form handling (waitlist + partner forms).
+      // One guarded binding avoids double-submit when both forms share a page.
+      document.querySelectorAll('form[data-leadform]').forEach((form) => {
+        const el = form as HTMLFormElement & { dataset: DOMStringMap };
+        if (el.dataset.bound) return;
+        el.dataset.bound = '1';
+        el.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!el.checkValidity()) { el.reportValidity(); return; }
+          const success = el.querySelector('[data-success]');
+          el.querySelectorAll(':scope > *:not([data-success])').forEach((node) =>
+            node.classList.add('hidden')
+          );
+          success?.classList.remove('hidden');
+          success?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          // TODO: POST to your ESP/Resend endpoint (double opt-in for CASL).
+        });
+      });
+    </script>
+  </body>
+</html>

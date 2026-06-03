@@ -1,0 +1,100 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import Button from '@/components/Button.astro';
+import ecoCabin from '@/assets/regions/eco-cabin.jpg';
+
+// Framed as design intent / goals — substantiation-safe under Canada's 2024
+// anti-greenwashing rules (WEBSITE-PLAN.md §3.3).
+const practices = [
+  { title: 'Renewable energy', body: 'Solar power with battery storage is planned to supply lighting, heating, and water systems, reducing reliance on fossil fuels.' },
+  { title: 'Water conservation', body: 'Rainwater harvesting, low-flow fixtures, and greywater systems are designed to minimise water waste.' },
+  { title: 'Waste reduction', body: 'Composting and recycling programs, with a goal of replacing single-use plastics with biodegradable alternatives.' },
+  { title: 'Low-impact materials', body: 'Reclaimed wood, bamboo, and canvas chosen to limit land disruption and lower the carbon footprint of each site.' },
+  { title: 'Local sourcing', body: 'Sourcing food, décor, and furnishings locally to cut transport emissions and support regional supply chains.' },
+  { title: 'Measurement & transparency', body: 'A planned sustainability dashboard to monitor energy, water, and waste — so our claims stay grounded in real data.' },
+];
+---
+
+<BaseLayout
+  title="Sustainability"
+  description="Blue Horizon Glamping is designed around renewable energy, water conservation, waste reduction, and low-impact materials — building toward carbon-neutral operations by 2030."
+>
+  <PageHero
+    eyebrow="Sustainability"
+    title="Comfort that respects the land"
+    subtitle="Sustainability isn’t an afterthought — it shapes how every Blue Horizon site is designed, built, and run."
+    tone="forest"
+  />
+
+  <!-- Intro -->
+  <section class="bg-mist py-20 lg:py-28">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div data-animate>
+        <SectionHeading
+          eyebrow="Our approach"
+          title="Designed to tread lightly"
+          intro="Canada’s travellers increasingly seek responsible places to stay. Blue Horizon is built to meet that expectation — pairing genuine luxury with low-impact operations and honest, measurable goals."
+        />
+        <p class="mt-6 leading-relaxed text-charcoal/75">
+          We describe our environmental work as <strong>design intent and goals</strong> rather than
+          finished claims — and we’ll publish progress as sites come online, so what we say is always
+          backed by what we do.
+        </p>
+      </div>
+      <div data-animate="2">
+        <Placeholder src={ecoCabin} alt="Rustic low-impact cabin in the forest" ratio="4/3" caption="Low-impact, nature-first design" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Practices -->
+  <section class="bg-canvas py-20 lg:py-28">
+    <div class="container-x">
+      <SectionHeading eyebrow="In practice" title="Six commitments, built in from day one" align="center" />
+      <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {practices.map((p, i) => (
+          <article class="rounded-2xl bg-white p-8 shadow-card" data-animate={String((i % 3) + 1)}>
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-pine/10 text-pine">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3C8 7 6 10 6 14a6 6 0 0012 0c0-4-2-7-6-11ZM12 21v-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h3 class="mt-5 text-lg font-medium text-horizon">{p.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-charcoal/70">{p.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Goal -->
+  <section class="bg-horizon py-20 text-white lg:py-28">
+    <div class="container-x text-center">
+      <p class="eyebrow !text-bonfire" data-animate>Our 2030 goal</p>
+      <h2 class="mx-auto mt-4 max-w-3xl text-3xl font-medium sm:text-4xl lg:text-5xl" data-animate="2">
+        We’re designing toward carbon-neutral operations by 2030
+      </h2>
+      <p class="mx-auto mt-6 max-w-2xl text-lg text-white/75" data-animate="3">
+        Through renewable energy, low-impact construction, local sourcing, and participation in
+        reforestation and offset programs — measured transparently as we grow.
+      </p>
+    </div>
+  </section>
+
+  <!-- Disclaimer + CTA -->
+  <section class="bg-mist py-16">
+    <div class="container-x">
+      <p class="mx-auto max-w-prose text-center text-sm leading-relaxed text-charcoal/55">
+        Environmental statements on this site describe our planned design and operating intent for
+        sites in development. We’ll substantiate and update them with real performance data as each
+        location opens.
+      </p>
+      <div class="mt-8 flex justify-center">
+        <Button href="/contact#waitlist" variant="outline">Follow our progress</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

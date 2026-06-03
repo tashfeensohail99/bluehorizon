@@ -1,0 +1,126 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import Button from '@/components/Button.astro';
+import market from '@/assets/regions/market.jpg';
+
+const pillars = [
+  {
+    title: 'Local jobs & skills',
+    body: 'We prioritise hiring from nearby communities — 8–10 full-time roles plus seasonal positions at the flagship site, growing as we expand — with training in hospitality, safety, and sustainable operations.',
+  },
+  {
+    title: 'Local sourcing',
+    body: 'A farm-to-table approach and a goal of sourcing the majority of food, décor, and furnishings locally — keeping spending in the region and supporting small producers and artisans.',
+  },
+  {
+    title: 'Indigenous collaboration',
+    body: 'Storytelling, cultural workshops, and guided experiences developed in genuine partnership with local First Nations and Métis communities — with fair profit-sharing and cultural consent at the core.',
+  },
+  {
+    title: 'Rural revitalization',
+    body: 'By operating in scenic but underdeveloped regions, we help distribute tourism beyond crowded hotspots — stimulating nearby restaurants, shops, guides, and services.',
+  },
+];
+
+const commitments = [
+  'Hire and train from surrounding communities',
+  'Source food, décor, and furnishings locally wherever possible',
+  'Partner respectfully with Indigenous artisans and guides',
+  'Reinvest a share of profits into community & environmental initiatives',
+  'Extend the season to create year-round local employment',
+  'Measure and share our community impact transparently',
+];
+---
+
+<BaseLayout
+  title="Community Impact"
+  description="Blue Horizon Glamping is designed to strengthen the communities that host it — through local jobs, regional sourcing, and respectful Indigenous and artisan partnerships."
+>
+  <PageHero
+    eyebrow="Community Impact"
+    title="Rooted in local prosperity"
+    subtitle="Tourism done well should leave a place stronger than it found it. That principle shapes how Blue Horizon hires, sources, and partners."
+    tone="sunset"
+  />
+
+  <!-- Intro -->
+  <section class="bg-mist py-20 lg:py-28">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div data-animate>
+        <SectionHeading
+          eyebrow="Why it matters"
+          title="A local economic hub, not a detached resort"
+          intro="Each Blue Horizon site is designed to circulate revenue within its community — hiring locally, buying locally, and partnering with the people who know the land best."
+        />
+        <p class="mt-6 leading-relaxed text-charcoal/75">
+          Canada’s tourism growth has long concentrated in cities, leaving many rural and nature-rich
+          regions underserved. We see that gap as an opportunity: to bring inclusive, sustainable
+          development to scenic areas — and to make sure the benefits stay there.
+        </p>
+      </div>
+      <div data-animate="2">
+        <Placeholder src={market} alt="Fresh local produce at a farmers market" ratio="4/3" caption="Local farmers, artisans &amp; cultural partners" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Four pillars -->
+  <section class="bg-canvas py-20 lg:py-28">
+    <div class="container-x">
+      <SectionHeading eyebrow="Four ways we contribute" title="Built into the business model" align="center" />
+      <div class="mt-14 grid gap-6 sm:grid-cols-2">
+        {pillars.map((p, i) => (
+          <article class="rounded-2xl bg-white p-8 shadow-card" data-animate={String((i % 2) + 1)}>
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-twilight/10 text-twilight">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 21s-7-4.35-7-10a7 7 0 0114 0c0 5.65-7 10-7 10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                <circle cx="12" cy="11" r="2.5" stroke="currentColor" stroke-width="1.6" />
+              </svg>
+            </span>
+            <h3 class="mt-5 text-xl font-medium text-horizon">{p.title}</h3>
+            <p class="mt-3 leading-relaxed text-charcoal/70">{p.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Commitments -->
+  <section class="bg-horizon py-20 text-white lg:py-28">
+    <div class="container-x">
+      <SectionHeading light eyebrow="Our commitments" title="What we hold ourselves to" />
+      <div class="mt-12 grid gap-4 sm:grid-cols-2">
+        {commitments.map((c, i) => (
+          <div class="flex items-start gap-3 rounded-xl border border-white/15 bg-white/5 p-6" data-animate={String((i % 2) + 1)}>
+            <svg class="mt-0.5 shrink-0 text-bonfire" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="text-white/85">{c}</span>
+          </div>
+        ))}
+      </div>
+      <p class="mt-8 max-w-prose text-sm text-white/50">
+        Figures reflect our planning targets for the flagship site and are intended to scale
+        responsibly as we grow.
+      </p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-mist py-20 text-center">
+    <div class="container-x">
+      <h2 class="mx-auto max-w-2xl font-display text-3xl font-medium text-horizon sm:text-4xl" data-animate>
+        Are you a local partner?
+      </h2>
+      <p class="mx-auto mt-4 max-w-lg text-charcoal/70" data-animate="2">
+        Farmers, artisans, guides, Indigenous organizations, and landowners — we’d love to work with you.
+      </p>
+      <div class="mt-8 flex justify-center" data-animate="3">
+        <Button href="/contact#partner" size="lg">Partner With Us</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

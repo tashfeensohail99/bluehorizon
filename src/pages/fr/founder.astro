@@ -1,0 +1,137 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import Button from '@/components/Button.astro';
+
+const experience = [
+  {
+    role: 'Directeur des opérations — Ameer Warraich (Pvt) Ltd',
+    years: 'Opérations touristiques',
+    body: 'A géré des opérations touristiques internationales sur plusieurs marchés, coordonnant des itinéraires complexes et des équipes multiculturelles. Ce travail a forgé une expertise approfondie du comportement de voyage, de la gestion de la relation client et du service propre à chaque destination — directement pertinent pour accueillir des clients canadiens et internationaux.',
+  },
+  {
+    role: 'Directeur général — Ameer Warraich Fish Farms',
+    years: 'Aquaculture durable',
+    body: 'A modernisé l’aquaculture traditionnelle grâce à une gestion fondée sur les données et des pratiques durables — rationalisant la production tout en respectant les normes environnementales et de qualité. Cette expérience a façonné une compréhension concrète de l’usage durable des ressources et des opérations éthiques.',
+  },
+  {
+    role: 'Fondateur et directeur général — We Secure Aviation',
+    years: 'Services aéronautiques',
+    body: 'A fondé une entreprise de services aéronautiques axée sur la supervision opérationnelle, la logistique et le soutien à la clientèle — affinant des compétences en planification de systèmes, gestion des risques et coordination des fournisseurs qui éclairent la logistique et les protocoles de sécurité de Blue Horizon.',
+  },
+];
+
+const competencies = [
+  'Vision et exécution stratégiques',
+  'Expertise financière et maîtrise des coûts',
+  'Excellence opérationnelle',
+  'Leadership interculturel',
+  'Conception de services centrée sur le client',
+  'Réflexion axée sur la durabilité',
+];
+---
+
+<BaseLayout
+  title="Fondateur"
+  description="Rencontrez Chaudhary Ameer, fondateur et PDG de Blue Horizon Glamping — un leader opérationnel au parcours en tourisme international, en finance et en entreprise durable."
+>
+  <PageHero
+    eyebrow="Fondateur et PDG"
+    title="Chaudhary Ameer"
+    subtitle="Un entrepreneur et leader opérationnel qui apporte une expérience en tourisme international, en finance et en durabilité au secteur de l’hospitalité de plein air du Canada."
+    tone="night"
+  />
+
+  <section class="bg-mist py-20 lg:py-28">
+    <div class="container-x grid items-start gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div class="lg:sticky lg:top-28" data-animate>
+        <Placeholder tone="night" ratio="4/5" caption="Chaudhary Ameer · Fondateur et PDG" label="Portrait du fondateur" />
+      </div>
+      <div data-animate="2">
+        <SectionHeading
+          eyebrow="La vision"
+          title="Une entreprise bâtie sur le service, la discipline et le soin"
+          intro="Le parcours de Chaudhary Ameer couvre les opérations touristiques, la finance et l’entreprise durable — une combinaison particulièrement adaptée à la création d’une marque d’hospitalité éco-luxueuse."
+        />
+        <p class="mt-6 leading-relaxed text-charcoal/75">
+          Sa conviction profonde est simple : le succès d’une entreprise est indissociable du progrès de
+          la communauté, de la responsabilité environnementale et de la satisfaction des clients. Cette
+          philosophie façonne chaque décision chez Blue Horizon — de l’approvisionnement et de la
+          construction des sites à la formation du personnel et au traitement des partenaires locaux.
+        </p>
+        <p class="mt-4 leading-relaxed text-charcoal/75">
+          Surtout, Chaudhary prévoit de <strong>s’installer au Canada</strong> pour superviser le
+          lancement de Blue Horizon sur le terrain — dirigeant l’aménagement des sites, le recrutement et
+          la formation du personnel, et les partenariats locaux durant les premières phases cruciales.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-horizon py-16 text-white lg:py-20">
+    <div class="container-x grid gap-8 md:grid-cols-[1fr_1.4fr] md:items-center">
+      <div data-animate>
+        <span class="eyebrow !text-bonfire">Formation</span>
+        <h2 class="mt-3 font-display text-2xl font-medium text-white sm:text-3xl">B.Sc., Comptabilité et finance</h2>
+        <p class="mt-2 text-white/60">Université d’Essex, Royaume-Uni</p>
+      </div>
+      <p class="leading-relaxed text-white/75" data-animate="2">
+        Une base financière sous-tend une approche disciplinée et fondée sur les données pour bâtir des
+        entreprises de services — la capacité d’évaluer les investissements, d’allouer les ressources
+        efficacement et d’équilibrer innovation et rentabilité durable. C’est la rigueur financière
+        derrière le modèle sobre et évolutif de Blue Horizon.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-canvas py-20 lg:py-28">
+    <div class="container-x">
+      <SectionHeading eyebrow="Expérience professionnelle" title="Un leadership intersectoriel" />
+      <div class="mt-12 space-y-6">
+        {experience.map((job, i) => (
+          <article class="grid gap-4 rounded-2xl bg-white p-8 shadow-card md:grid-cols-[1fr_2fr] md:gap-8" data-animate={String((i % 3) + 1)}>
+            <div>
+              <h3 class="font-display text-xl font-medium text-horizon">{job.role}</h3>
+              <p class="mt-1 text-sm font-semibold text-bonfire">{job.years}</p>
+            </div>
+            <p class="leading-relaxed text-charcoal/75">{job.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-mist py-20 lg:py-28">
+    <div class="container-x">
+      <SectionHeading eyebrow="Compétences de direction" title="Ce qu’il apporte à Blue Horizon" align="center" />
+      <div class="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {competencies.map((c, i) => (
+          <div class="flex items-center gap-3 rounded-xl border border-horizon/10 bg-white px-5 py-5" data-animate={String((i % 3) + 1)}>
+            <svg class="shrink-0 text-bonfire" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="text-sm font-medium text-horizon">{c}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-horizon py-20 text-center text-white lg:py-28">
+    <div class="container-x">
+      <blockquote class="mx-auto max-w-3xl font-display text-2xl italic leading-relaxed text-white sm:text-3xl" data-animate>
+        « Le succès d’une entreprise est indissociable du progrès de la communauté, de la responsabilité
+        environnementale et de la satisfaction des clients. »
+      </blockquote>
+      <p class="mt-6 text-sm font-semibold uppercase tracking-eyebrow text-bonfire" data-animate="2">
+        Chaudhary Ameer · Fondateur et PDG
+      </p>
+      <div class="mt-10 flex flex-wrap justify-center gap-4" data-animate="3">
+        <Button href="/fr/about" variant="outline-light">À propos de Blue Horizon</Button>
+        <Button href="/fr/contact#partner">Devenir partenaire</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

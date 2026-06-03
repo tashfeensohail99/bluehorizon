@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { site } from '@/data/site';
+---
+
+<BaseLayout title="Accessibility" description="Blue Horizon Glamping is committed to making this website accessible to everyone, aiming for WCAG 2.1 AA.">
+  <PageHero eyebrow="Legal" title="Accessibility Statement" tone="night" />
+
+  <section class="bg-mist py-16 lg:py-24">
+    <div class="container-x">
+      <div class="legal">
+        <p>
+          Blue Horizon Glamping is committed to making this website usable by as many people as
+          possible, regardless of ability or technology.
+        </p>
+
+        <h2>Our standard</h2>
+        <p>
+          We aim to meet the <strong>Web Content Accessibility Guidelines (WCAG) 2.1, Level AA</strong>,
+          and to align with Canadian accessibility expectations such as the Accessibility for Ontarians
+          with Disabilities Act (AODA) as we expand.
+        </p>
+
+        <h2>What we’ve built in</h2>
+        <ul>
+          <li>Clear colour contrast and legible typography</li>
+          <li>Keyboard-navigable menus, links, and forms with visible focus states</li>
+          <li>A “skip to content” link and semantic, screen-reader-friendly structure</li>
+          <li>Descriptive labels on all form fields</li>
+          <li>Respect for the “reduce motion” system setting</li>
+        </ul>
+
+        <h2>Ongoing work</h2>
+        <p>
+          Accessibility is never finished. As we add features — including booking — we’ll continue
+          testing with assistive technologies and refining the experience.
+        </p>
+
+        <h2>Tell us</h2>
+        <p>
+          If you encounter a barrier on this site, please let us know at
+          <a href={`mailto:${site.email}`}>{site.email}</a> so we can fix it.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

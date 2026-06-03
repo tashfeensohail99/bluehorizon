@@ -1,0 +1,144 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import Button from '@/components/Button.astro';
+
+const experience = [
+  {
+    role: 'Director of Operations — Ameer Warraich (Pvt) Ltd',
+    years: 'Tourism operations',
+    body: 'Managed international tourism operations across multiple markets, coordinating complex itineraries and multicultural teams. This work built deep expertise in travel behaviour, customer relationship management, and destination-specific service — directly relevant to hosting Canadian and international guests.',
+  },
+  {
+    role: 'Managing Director — Ameer Warraich Fish Farms',
+    years: 'Sustainable aquaculture',
+    body: 'Modernised traditional aquaculture with data-driven management and sustainable practices — streamlining production while meeting environmental and quality standards. The experience shaped a practical understanding of sustainable resource use and ethical operations.',
+  },
+  {
+    role: 'Founder & Managing Director — We Secure Aviation',
+    years: 'Aviation services',
+    body: 'Founded an aviation services company focused on operational oversight, logistics, and client support — refining skills in systems planning, risk management, and vendor coordination that inform Blue Horizon’s logistics and safety protocols.',
+  },
+];
+
+const competencies = [
+  'Strategic vision & execution',
+  'Financial expertise & cost control',
+  'Operational excellence',
+  'Cross-cultural leadership',
+  'Customer-centric service design',
+  'Sustainability-driven thinking',
+];
+---
+
+<BaseLayout
+  title="Founder"
+  description="Meet Chaudhary Ameer, founder and CEO of Blue Horizon Glamping — an operations leader with a background in international tourism, finance, and sustainable enterprise."
+>
+  <PageHero
+    eyebrow="Founder & CEO"
+    title="Chaudhary Ameer"
+    subtitle="An entrepreneur and operations leader bringing international tourism, finance, and sustainability experience to Canada’s outdoor hospitality sector."
+    tone="night"
+  />
+
+  <!-- Intro -->
+  <section class="bg-mist py-20 lg:py-28">
+    <div class="container-x grid items-start gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div class="lg:sticky lg:top-28" data-animate>
+        <Placeholder tone="night" ratio="4/5" caption="Chaudhary Ameer · Founder &amp; CEO" label="Founder portrait" />
+      </div>
+      <div data-animate="2">
+        <SectionHeading
+          eyebrow="The vision"
+          title="A business built on service, discipline, and care"
+          intro="Chaudhary Ameer’s career spans tourism operations, finance, and sustainable enterprise — a combination uniquely suited to building an eco-luxury hospitality brand."
+        />
+        <p class="mt-6 leading-relaxed text-charcoal/75">
+          His core belief is simple: business success is inseparable from community progress,
+          environmental responsibility, and guest satisfaction. That philosophy shapes every decision
+          at Blue Horizon — from how sites are sourced and built to how staff are trained and how local
+          partners are treated.
+        </p>
+        <p class="mt-4 leading-relaxed text-charcoal/75">
+          Crucially, Chaudhary plans to <strong>relocate to Canada</strong> to oversee Blue Horizon’s
+          launch on the ground — leading site development, staff recruitment and training, and local
+          partnerships through the critical early phases.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="bg-horizon py-16 text-white lg:py-20">
+    <div class="container-x grid gap-8 md:grid-cols-[1fr_1.4fr] md:items-center">
+      <div data-animate>
+        <span class="eyebrow !text-bonfire">Education</span>
+        <h2 class="mt-3 font-display text-2xl font-medium text-white sm:text-3xl">
+          BSc, Accounting &amp; Finance
+        </h2>
+        <p class="mt-2 text-white/60">University of Essex, United Kingdom</p>
+      </div>
+      <p class="leading-relaxed text-white/75" data-animate="2">
+        A finance foundation underpins a disciplined, data-driven approach to building service
+        businesses — the ability to evaluate investments, allocate resources efficiently, and balance
+        innovation with sustainable profitability. It’s the financial rigour behind Blue Horizon’s
+        lean, scalable model.
+      </p>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="bg-canvas py-20 lg:py-28">
+    <div class="container-x">
+      <SectionHeading eyebrow="Professional experience" title="Cross-sector leadership" />
+      <div class="mt-12 space-y-6">
+        {experience.map((job, i) => (
+          <article class="grid gap-4 rounded-2xl bg-white p-8 shadow-card md:grid-cols-[1fr_2fr] md:gap-8" data-animate={String((i % 3) + 1)}>
+            <div>
+              <h3 class="font-display text-xl font-medium text-horizon">{job.role}</h3>
+              <p class="mt-1 text-sm font-semibold text-bonfire">{job.years}</p>
+            </div>
+            <p class="leading-relaxed text-charcoal/75">{job.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Competencies -->
+  <section class="bg-mist py-20 lg:py-28">
+    <div class="container-x">
+      <SectionHeading eyebrow="Leadership competencies" title="What he brings to Blue Horizon" align="center" />
+      <div class="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {competencies.map((c, i) => (
+          <div class="flex items-center gap-3 rounded-xl border border-horizon/10 bg-white px-5 py-5" data-animate={String((i % 3) + 1)}>
+            <svg class="shrink-0 text-bonfire" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="text-sm font-medium text-horizon">{c}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <section class="bg-horizon py-20 text-center text-white lg:py-28">
+    <div class="container-x">
+      <blockquote class="mx-auto max-w-3xl font-display text-2xl italic leading-relaxed text-white sm:text-3xl" data-animate>
+        “Business success is inseparable from community progress, environmental responsibility, and
+        customer satisfaction.”
+      </blockquote>
+      <p class="mt-6 text-sm font-semibold uppercase tracking-eyebrow text-bonfire" data-animate="2">
+        Chaudhary Ameer · Founder &amp; CEO
+      </p>
+      <div class="mt-10 flex flex-wrap justify-center gap-4" data-animate="3">
+        <Button href="/about" variant="outline-light">About Blue Horizon</Button>
+        <Button href="/contact#partner">Partner With Us</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
