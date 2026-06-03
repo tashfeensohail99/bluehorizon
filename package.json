@@ -4,21 +4,23 @@
   "version": "0.1.0",
   "private": true,
   "description": "Blue Horizon Glamping — eco-luxury glamping in Canada (pre-launch brand site)",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "astro dev",
-    "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "start": "node server.mjs",
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^5.7.0"
-  },
-  "devDependencies": {
     "@astrojs/sitemap": "^3.3.0",
     "@astrojs/tailwind": "^6.0.0",
     "@fontsource-variable/fraunces": "^5.2.0",
     "@fontsource-variable/inter": "^5.2.0",
+    "astro": "^5.7.0",
+    "sirv": "^3.0.0",
     "tailwindcss": "^3.4.17"
   }
 }
