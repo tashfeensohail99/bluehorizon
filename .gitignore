@@ -34,3 +34,9 @@ Thumbs.db
 # confidential source material (do NOT publish the raw business plan)
 blue-horizon-extract.txt
 *.pdf
+
+# local brand deliverables (logo/letterhead exports — not part of the site build)
+brand/
+
+# local archives
+*.zip
