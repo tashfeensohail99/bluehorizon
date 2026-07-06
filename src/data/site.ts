@@ -6,7 +6,7 @@ export const site = {
   tagline: 'Where Luxury Meets the Wild',
   domain: 'https://www.bluehorizonglamping.ca',
   email: 'hello@bluehorizonglamping.ca',
-  region: 'British Columbia & Alberta, Canada',
+  region: 'Ontario, Canada',
   description:
     'Blue Horizon Glamping blends boutique comfort, guided adventure, and sustainable hospitality into unforgettable nature-based stays across Canada’s most inspiring landscapes.',
 } as const;

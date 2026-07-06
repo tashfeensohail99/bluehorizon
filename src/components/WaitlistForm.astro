@@ -8,7 +8,7 @@ const lang = getLangFromUrl(Astro.url);
 const s = {
   en: {
     firstName: 'First name', email: 'Email', region: 'Region of interest',
-    regionEither: 'Either BC or Alberta', regionBc: 'British Columbia', regionAb: 'Alberta', regionOther: 'Somewhere else in Canada',
+    regionOntario: 'Ontario (our first site)', regionFuture: 'A future location', regionUnsure: 'Not sure yet',
     travel: 'Travelling as', tCouple: 'A couple', tFamily: 'A family', tFriends: 'A group of friends', tCorporate: 'A corporate / wellness group', tSolo: 'Solo',
     consent: 'Yes, email me Blue Horizon launch updates and founding-guest offers. I can unsubscribe anytime.',
     submit: 'Join the Waitlist',
@@ -17,7 +17,7 @@ const s = {
   },
   fr: {
     firstName: 'Prénom', email: 'Courriel', region: 'Région d’intérêt',
-    regionEither: 'Colombie-Britannique ou Alberta', regionBc: 'Colombie-Britannique', regionAb: 'Alberta', regionOther: 'Ailleurs au Canada',
+    regionOntario: 'Ontario (notre premier site)', regionFuture: 'Un emplacement futur', regionUnsure: 'Je ne sais pas encore',
     travel: 'Vous voyagez en tant que', tCouple: 'Couple', tFamily: 'Famille', tFriends: 'Groupe d’amis', tCorporate: 'Groupe d’entreprise / bien-être', tSolo: 'Solo',
     consent: 'Oui, envoyez-moi les nouvelles du lancement de Blue Horizon et les offres réservées aux premiers clients. Je peux me désabonner à tout moment.',
     submit: 'Rejoindre la liste',
@@ -47,10 +47,9 @@ const label = 'text-sm font-medium text-horizon';
     <div>
       <label class={label} for="wl-region">{s.region}</label>
       <select id="wl-region" name="region" class={field}>
-        <option value="either">{s.regionEither}</option>
-        <option value="bc">{s.regionBc}</option>
-        <option value="ab">{s.regionAb}</option>
-        <option value="other">{s.regionOther}</option>
+        <option value="ontario">{s.regionOntario}</option>
+        <option value="future">{s.regionFuture}</option>
+        <option value="unsure">{s.regionUnsure}</option>
       </select>
     </div>
     <div>

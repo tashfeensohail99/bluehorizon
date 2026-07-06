@@ -134,7 +134,7 @@ Accommodation    (tiers: Standard / Deluxe / Signature Suite, amenities)
 Sustainability   (practices framed as goals + measurement)
 Community Impact  (jobs, local sourcing, Indigenous & artisan partnerships)
 Founder          (Chaudhary Ameer)
-Future Locations  (phased BC/AB → ON/NS/QC vision map)
+Future Locations  (phased ON flagship → QC/NS/BC vision map)
 Journal          (SEO blog — phase 2)
 Contact / Partner With Us
 [ Join the Waitlist ]   ← persistent primary CTA button
@@ -159,7 +159,7 @@ Book Now (phase 3) · Corporate Retreats · Investor / Business Profile (passwor
 
 ### 8.1 Home (section order)
 1. **Hero** — full-bleed landscape, slow zoom.
-   - Eyebrow: *Eco-Luxury Glamping · British Columbia & Alberta*
+   - Eyebrow: *Eco-Luxury Glamping · Ontario, Canada*
    - H1: **Where Luxury Meets the Wild**
    - Sub: *Blue Horizon Glamping blends boutique comfort, guided adventure, and sustainable hospitality into unforgettable nature-based stays across Canada's most inspiring landscapes.*
    - Primary CTA **Join the Waitlist** · Secondary **Explore the Experience** · text-link **Partner With Us**
@@ -193,7 +193,7 @@ Local hiring, ≥70% local procurement goal, farm-to-table, artisan décor, **In
 Education (BSc Accounting & Finance, University of Essex) · experience (international tourism operations; aquaculture sustainability; aviation services) · leadership philosophy · his hands-on role and relocation to Canada. Emphasize **tourism + finance + sustainability**; don't overstate the brand-new aviation venture.
 
 ### 8.8 Future Locations
-Phased vision as a story/map: **Phase 1** flagship BC/AB (Yr 1–2) → **Phase 2** ON/NS/QC (Yr 3–5) → **Phase 3** national 5–7 provinces (Yr 6–10). Aspirational, clearly labelled as plans.
+Phased vision as a story/map: **Phase 1** flagship Ontario (Yr 1–2) → **Phase 2** QC/NS/BC (Yr 3–5) → **Phase 3** national 5–7 provinces (Yr 6–10). Aspirational, clearly labelled as plans.
 
 ### 8.9 Contact / Partner With Us
 Two clear paths: **(a) Future guests** → join waitlist / general inquiry; **(b) Partners** → land collaboration, tourism alliances, suppliers, investors. CASL-compliant consent checkbox. Email, social, response-time expectation.
@@ -205,7 +205,7 @@ What is glamping? · What's included? · Seasons / is it year-round? · Getting 
 Curated grid of (clearly labelled) concept/representative imagery — landscapes, tent interiors, experiences. Lightbox, lazy-loaded, optimized.
 
 ### 8.12 Journal / Blog (new, phase 2)
-SEO engine. First posts: *"Glamping in British Columbia: a first-timer's guide," "What to pack for a luxury Alberta glamping trip," "Why eco-luxury is the future of Canadian travel," "Winter glamping in Canada,"* "*Indigenous experiences in [region].*"
+SEO engine. First posts: *"Glamping in Ontario: a first-timer's guide," "What to pack for a luxury Ontario glamping trip," "Why eco-luxury is the future of Canadian travel," "Winter glamping in Canada,"* "*Indigenous experiences in [region].*"
 
 ### 8.13 Legal (new)
 Privacy Policy (PIPEDA), Terms, Accessibility Statement (WCAG/AODA), Cookie preferences.
@@ -236,7 +236,7 @@ Because there's nothing to book yet, the site converts attention into a **list**
 
 ## 11. SEO & content strategy
 
-- **Primary keywords:** luxury glamping Canada · glamping British Columbia · glamping Alberta · eco glamping Canada · safari tents Canada · luxury camping Okanagan / Banff · sustainable glamping · couples / corporate-retreat glamping · winter glamping Canada.
+- **Primary keywords:** luxury glamping Canada · glamping Ontario · glamping Muskoka · eco glamping Canada · safari tents Canada · luxury camping Algonquin / Georgian Bay · sustainable glamping · couples / corporate-retreat glamping · winter glamping Canada.
 - **On every page:** unique `<title>` + meta description, Open Graph/Twitter cards, one `<h1>`, descriptive alt text, clean slugs.
 - **Structured data (schema.org):** `Organization`, `LodgingBusiness`/`Resort`, `FAQPage`, `BreadcrumbList`.
 - **Technical:** `sitemap.xml`, `robots.txt`, fast Core Web Vitals, image optimization, mobile-first.

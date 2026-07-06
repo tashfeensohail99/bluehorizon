@@ -10,11 +10,11 @@ Drop real photography (or commissioned renders) here, then pass them to the
 import heroTent from '@/assets/home/hero-tent.jpg';
 ---
 <!-- before -->
-<Placeholder tone="mountain" ratio="16/10" caption="Tents framed by mountains" />
+<Placeholder tone="lake" ratio="16/10" caption="Tents nestled among the trees" />
 
 <!-- after -->
-<Placeholder src={heroTent} alt="Safari tent at golden hour beneath mountains"
-             ratio="16/10" caption="Tents framed by mountains" />
+<Placeholder src={heroTent} alt="Safari tent at golden hour among the trees"
+             ratio="16/10" caption="Tents nestled among the trees" />
 ```
 
 When `src` is provided, the component renders an **optimized, responsive image**

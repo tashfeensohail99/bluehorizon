@@ -3,18 +3,18 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import Placeholder from '@/components/Placeholder.astro';
 import type { ImageMetadata } from 'astro';
-import moraineSunrise from '@/assets/regions/moraine-lake-sunrise.jpg';
-import moraineLake from '@/assets/regions/moraine-lake.jpg';
-import rockiesVista from '@/assets/regions/rockies-vista.jpg';
-import okanaganWine from '@/assets/regions/okanagan-wine.jpg';
-import amongTrees from '@/assets/regions/among-trees.jpg';
-import stargazing from '@/assets/regions/stargazing.jpg';
-import northernLights from '@/assets/regions/northern-lights.jpg';
-import bonfireEvening from '@/assets/regions/bonfire-evening.jpg';
+import ontarioLake from '@/assets/regions/ontario-lake.jpg';
+import glampingTent from '@/assets/regions/glamping-tent.jpg';
+import dining from '@/assets/regions/dining.jpg';
+import tentView from '@/assets/regions/tent-view.jpg';
+import kayak from '@/assets/regions/kayak.jpg';
 import forestTrail from '@/assets/regions/forest-trail.jpg';
+import bonfireEvening from '@/assets/regions/bonfire-evening.jpg';
+import northernLights from '@/assets/regions/northern-lights.jpg';
+import amongTrees from '@/assets/regions/among-trees.jpg';
 
-// Real, representative BC/Alberta photography (Unsplash, free licence). These
-// stand in for the regions until we have photos of the finished site.
+// Real, representative Canadian photography (Unsplash, free licence). These
+// stand in for the Ontario region until we have photos of the finished site.
 type Shot = {
   tone?: 'aurora' | 'forest' | 'sunset' | 'lake' | 'mountain' | 'night';
   src?: ImageMetadata;
@@ -24,15 +24,15 @@ type Shot = {
 };
 
 const shots: Shot[] = [
-  { src: rockiesVista, alt: 'Mountain summit vista in the Canadian Rockies', ratio: '4/5', caption: 'Canadian Rockies vista — Alberta' },
-  { src: moraineSunrise, alt: 'Sunrise over Moraine Lake, Banff', ratio: '4/3', caption: 'Sunrise, Moraine Lake — Alberta' },
-  { src: amongTrees, alt: 'Evergreen forest along a turquoise glacial lake', ratio: '4/3', caption: 'Forested shoreline — Canadian Rockies' },
-  { src: stargazing, alt: 'Starry night sky over snow-capped mountains', ratio: '4/5', caption: 'Stargazing under alpine skies' },
-  { src: moraineLake, alt: 'Mountain reflections on Moraine Lake', ratio: '4/3', caption: 'Moraine Lake — Alberta' },
-  { src: northernLights, alt: 'Green northern lights over a treeline', ratio: '4/3', caption: 'Northern skies over Canada' },
-  { src: bonfireEvening, alt: 'A campfire glowing at night', ratio: '4/5', caption: 'Bonfire evenings' },
+  { src: ontarioLake, alt: 'A calm forest-ringed lake in Ontario at golden hour', ratio: '4/5', caption: 'Ontario lake country' },
+  { src: glampingTent, alt: 'A safari-style luxury glamping tent among the trees', ratio: '4/3', caption: 'Safari-style luxury tents' },
   { src: forestTrail, alt: 'A forest path winding through tall pines', ratio: '4/3', caption: 'Guided forest trails' },
-  { src: okanaganWine, alt: 'A glass of wine overlooking Okanagan vineyards and lake', ratio: '4/3', caption: 'Okanagan wine country — BC' },
+  { src: dining, alt: 'A farm-to-table dinner set outdoors', ratio: '4/5', caption: 'Gourmet farm-to-table dining' },
+  { src: amongTrees, alt: 'Pine forest along a calm blue Ontario lake', ratio: '4/3', caption: 'Ontario lake and forest' },
+  { src: northernLights, alt: 'Green northern lights over a treeline', ratio: '4/3', caption: 'Northern skies over Canada' },
+  { src: tentView, alt: 'The view over a calm lake from inside a tent', ratio: '4/3', caption: 'A room with a view' },
+  { src: kayak, alt: 'Canoeing through a calm boreal channel', ratio: '4/3', caption: 'Canoe country & guided adventure' },
+  { src: bonfireEvening, alt: 'A campfire glowing at night', ratio: '4/3', caption: 'Bonfire evenings' },
 ];
 ---
 
@@ -62,7 +62,7 @@ const shots: Shot[] = [
         ))}
       </div>
       <p class="mt-12 text-center text-sm text-charcoal/55">
-        Representative photography of the regions we’ll operate in — not yet photos of the finished site.
+        Representative photography of the region we’ll operate in — not yet photos of the finished site.
       </p>
     </div>
   </section>
