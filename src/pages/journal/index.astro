@@ -4,16 +4,14 @@ import type { ImageMetadata } from 'astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import Placeholder from '@/components/Placeholder.astro';
-import imgMountain from '@/assets/regions/rockies-vista.jpg';
+import imgLake from '@/assets/regions/ontario-lake.jpg';
 import imgForest from '@/assets/regions/forest-trail.jpg';
-import imgSunset from '@/assets/regions/moraine-lake-sunrise.jpg';
-import imgLake from '@/assets/regions/moraine-lake.jpg';
-import imgNight from '@/assets/regions/stargazing.jpg';
+import imgBonfire from '@/assets/regions/bonfire-evening.jpg';
 import imgAurora from '@/assets/regions/northern-lights.jpg';
 
 const coverFor: Record<string, ImageMetadata> = {
-  mountain: imgMountain, forest: imgForest, sunset: imgSunset,
-  lake: imgLake, night: imgNight, aurora: imgAurora,
+  mountain: imgLake, forest: imgForest, sunset: imgBonfire,
+  lake: imgLake, night: imgAurora, aurora: imgAurora,
 };
 
 const posts = (await getCollection('journal', ({ data }) => !data.draft)).sort(

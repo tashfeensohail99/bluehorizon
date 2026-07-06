@@ -2,7 +2,7 @@
 // These replace the car-detailing copy and the stray "Upholstery & Fabric
 // Treatment" heading found in the source business plan.
 // `_fr` fields hold French translations (review by a native speaker before launch).
-// `img` is representative BC/Alberta photography (Unsplash, free licence).
+// `img` is representative Canadian photography (Unsplash, free licence).
 import type { ImageMetadata } from 'astro';
 import imgAccommodation from '@/assets/regions/glamping-tent.jpg';
 import imgDining from '@/assets/regions/dining.jpg';
